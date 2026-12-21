@@ -58,7 +58,8 @@ jobs:
           if (Test-Path selftest/report.json) { Get-Content selftest/report.json } else { 'no report' }
           "exit code: $($p.ExitCode)"
           if ($p.ExitCode -eq 1) { throw 'The page did not work in WebView2 (see selftest/report.json and the screenshots).' }
-          if ($p.ExitCode -eq 2) { '::warning::A video did not play on the build machine. YouTube sometimes refuses data-centre machines; check selftest/report.json and the screenshots.' }
+          if ($p.ExitCode -eq 2) { '::warning::A video did not play on the build machine. YouTube sometimes refuses data-centre machines; see playerText in the report above.' }
+          exit 0
 
       - name: Install, check and uninstall (silent)
         shell: pwsh
@@ -114,6 +115,7 @@ jobs:
           if ($LASTEXITCODE -eq 0) { Fail 'the scheduled task was not removed' }
           if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LearnLock') { Fail 'still listed under Settings > Apps' }
           'install, check, re-install and uninstall all worked'
+          exit 0  # otherwise the step ends with the "not found" of the deliberate schtasks query above
 
       - uses: actions/upload-artifact@v4
         if: always()

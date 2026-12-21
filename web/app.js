@@ -183,6 +183,7 @@ host.listen((message) => {
     case 'openPin': return openPin(); // the host caught Ctrl+Alt+G (also while YouTube has the focus)
     case 'selftestVideos': return runSelfTest(message.videos);
     case 'selftestShotDone': return selfTestShotDone && selfTestShotDone();
+    case 'selftestFrameTextDone': return selfTestFrameTexts && selfTestFrameTexts(message.texts);
     case 'error': return host.send({ type: 'log', message: `host said: ${message.message}` });
     default: return undefined;
   }
@@ -406,6 +407,12 @@ class YouTubeLesson {
   fail(code) {
     if (this.destroyed || this.done) return;
     this.done = true;
+    if (typeof code === 'number' && this.player) {
+      // YouTube's own message ("Video unavailable", why) goes to learnlock.log for the parent.
+      host.send({ type: 'logPlayerText', code });
+      setTimeout(() => this.callbacks.failed(code), 1200);
+      return;
+    }
     this.callbacks.failed(code);
   }
 
@@ -453,9 +460,25 @@ class FakeLesson {
 async function runSelfTest(videos) {
   const results = [];
   for (const video of videos) {
-    results.push(await selfTestVideo(video));
+    const result = await selfTestVideo(video, 'https://www.youtube-nocookie.com');
+    if (!result.ok) {
+      // Does the privacy-enhanced host matter? Try the normal one too.
+      const again = await selfTestVideo(video, 'https://www.youtube.com');
+      result.withYoutubeCom = { ok: again.ok, error: again.error, playerText: again.playerText };
+    }
+    results.push(result);
   }
   host.send({ type: 'selftestDone', results });
+}
+
+let selfTestFrameTexts = null;
+function selfTestReadPlayer() {
+  return new Promise((resolve) => {
+    const done = (texts) => { selfTestFrameTexts = null; resolve(texts || []); };
+    selfTestFrameTexts = done;
+    host.send({ type: 'selftestFrameText' });
+    setTimeout(() => done(['(no answer)']), 6000);
+  });
 }
 
 let selfTestShotDone = null;
@@ -468,7 +491,7 @@ function selfTestShot(name) {
   });
 }
 
-function selfTestVideo(video) {
+function selfTestVideo(video, playerHost) {
   return new Promise((resolve) => {
     $('video-topic').textContent = 'Self-test';
     $('video-title').textContent = video.title;
@@ -486,12 +509,12 @@ function selfTestVideo(video) {
       settled = true;
       clearTimeout(timer);
       try { if (player) player.destroy(); } catch (e) { /* already gone */ }
-      resolve({ id: video.id, youtubeId: video.youtubeId, expectedSeconds: video.seconds, ...result });
+      resolve({ id: video.id, youtubeId: video.youtubeId, control: !!video.control, expectedSeconds: video.seconds, ...result });
     };
     const timer = setTimeout(() => finish({ ok: false, error: 'timeout (no playback within 40 s)' }), 40000);
     loadYouTubeApi().then((YT) => {
       player = new YT.Player(mount, {
-        host: 'https://www.youtube-nocookie.com',
+        host: playerHost,
         videoId: video.youtubeId,
         width: '100%',
         height: '100%',
@@ -508,7 +531,13 @@ function selfTestVideo(video) {
               finish({ ok: true, seconds, title });
             }, 3000);
           },
-          onError: (event) => finish({ ok: false, error: `YouTube error ${event.data}` }),
+          onError: async (event) => {
+            if (settled) return;
+            await new Promise((r) => setTimeout(r, 1500)); // let the player draw its message
+            const playerText = await selfTestReadPlayer();
+            await selfTestShot(`${video.id}-error`);
+            finish({ ok: false, error: `YouTube error ${event.data}`, playerText });
+          },
         },
       });
     }).catch((error) => finish({ ok: false, error: `YouTube API: ${error.message}` }));

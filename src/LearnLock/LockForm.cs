@@ -29,7 +29,8 @@ internal sealed class LockForm : Form
 	private KeyboardBlocker? _keys;
 	private TextBox? _fallbackPin;
 	private bool _closingAllowed;
-	private readonly System.Windows.Forms.Timer _selfTestTimeout = new() { Interval = 5 * 60 * 1000 };
+	private readonly System.Windows.Forms.Timer _selfTestTimeout = new() { Interval = 8 * 60 * 1000 };
+	private readonly List<CoreWebView2Frame> _frames = new();
 	private int _selfTestTopics = -1;
 
 	/// <summary>Self-test: 0 page and all videos fine, 1 the page failed, 2 the page is fine but a video did not play.</summary>
@@ -83,7 +84,7 @@ internal sealed class LockForm : Form
 
 		if (SelfTest)
 		{
-			_selfTestTimeout.Tick += (_, _) => FinishSelfTest(null, "timeout: the page did not finish within 5 minutes");
+			_selfTestTimeout.Tick += (_, _) => FinishSelfTest(null, "timeout: the page did not finish within 8 minutes");
 			_selfTestTimeout.Start();
 		}
 
@@ -151,6 +152,13 @@ internal sealed class LockForm : Form
 			}
 		};
 		core.DownloadStarting += (_, args) => args.Cancel = true;
+		core.FrameCreated += (_, args) =>
+		{
+			// Kept so the text YouTube shows in its frame (why a video will not play) can be logged.
+			CoreWebView2Frame frame = args.Frame;
+			_frames.Add(frame);
+			frame.Destroyed += (_, _) => _frames.Remove(frame);
+		};
 		core.WebMessageReceived += OnWebMessage;
 		core.ProcessFailed += OnProcessFailed;
 		core.Navigate(Origin + (SelfTest ? "index.html?selftest=1" : "index.html"));
@@ -163,9 +171,17 @@ internal sealed class LockForm : Form
 			return;
 		}
 
-		if (SelfTest && JsonNode.Parse(args.WebMessageAsJson) is JsonObject test && ((string?)test["type"])?.StartsWith("selftest", StringComparison.Ordinal) == true)
+		JsonObject? peek = JsonNode.Parse(args.WebMessageAsJson) as JsonObject;
+		string? type = (string?)peek?["type"];
+		if (SelfTest && type?.StartsWith("selftest", StringComparison.Ordinal) == true)
 		{
-			HandleSelfTest(test);
+			HandleSelfTest(peek!);
+			return;
+		}
+
+		if (type == "logPlayerText")
+		{
+			LogPlayerText(peek!["code"]?.ToString() ?? "");
 			return;
 		}
 
@@ -195,6 +211,10 @@ internal sealed class LockForm : Form
 					videos.Add(new JsonObject { ["id"] = video.Id, ["youtubeId"] = video.YoutubeId, ["title"] = video.Title, ["channel"] = video.Channel, ["seconds"] = video.Seconds });
 				}
 
+				// Controls that any player can embed: if these fail too, the machine or the player setup is the cause, not our videos.
+				videos.Add(new JsonObject { ["id"] = "control-api-sample", ["youtubeId"] = "M7lc1UVf-VE", ["title"] = "YouTube IFrame API sample", ["channel"] = "YouTube Developers", ["seconds"] = 0, ["control"] = true });
+				videos.Add(new JsonObject { ["id"] = "control-popular", ["youtubeId"] = "dQw4w9WgXcQ", ["title"] = "Popular music video", ["channel"] = "control", ["seconds"] = 0, ["control"] = true });
+
 				_web.CoreWebView2?.PostWebMessageAsJson(new JsonObject { ["type"] = "selftestVideos", ["videos"] = videos }.ToJsonString());
 				break;
 			case "selftestShot":
@@ -202,10 +222,41 @@ internal sealed class LockForm : Form
 				await CaptureAsync(Path.Combine(dir, name + ".png"));
 				_web.CoreWebView2?.PostWebMessageAsJson("{\"type\":\"selftestShotDone\"}");
 				break;
+			case "selftestFrameText":
+				var texts = new JsonArray((await FrameTextsAsync()).Select(t => (JsonNode?)JsonValue.Create(t)).ToArray());
+				_web.CoreWebView2?.PostWebMessageAsJson(new JsonObject { ["type"] = "selftestFrameTextDone", ["texts"] = texts }.ToJsonString());
+				break;
 			case "selftestDone":
 				FinishSelfTest(message["results"] as JsonArray, null);
 				break;
 		}
+	}
+
+	/// <summary>The visible text of each frame (the YouTube player), e.g. "Video unavailable" and why.</summary>
+	private async Task<List<string>> FrameTextsAsync()
+	{
+		var texts = new List<string>();
+		foreach (CoreWebView2Frame frame in _frames.ToList())
+		{
+			try
+			{
+				string json = await frame.ExecuteScriptAsync("document.body ? document.body.innerText.replace(/\\s+/g, ' ').trim().slice(0, 400) : ''");
+				string text = JsonNode.Parse(json)?.GetValue<string>() ?? "";
+				texts.Add(text.Length > 0 ? text : $"(no text in frame '{frame.Name}')");
+			}
+			catch (Exception ex)
+			{
+				texts.Add($"(could not read frame: {ex.GetType().Name})");
+			}
+		}
+
+		return texts;
+	}
+
+	private async void LogPlayerText(string code)
+	{
+		List<string> texts = await FrameTextsAsync();
+		_log.Write($"YouTube player error {code}: {string.Join(" | ", texts)}");
 	}
 
 	private async Task CaptureAsync(string path)
@@ -229,7 +280,8 @@ internal sealed class LockForm : Form
 		_selfTestTimeout.Stop();
 		results ??= new JsonArray();
 		bool pageOk = error is null && _content is not null && _selfTestTopics == _content.Topics.Count;
-		bool videosOk = results.Count > 0 && results.All(r => r?["ok"]?.GetValue<bool>() == true);
+		List<JsonNode?> lessons = results.Where(r => r?["control"]?.GetValue<bool>() != true).ToList();
+		bool videosOk = lessons.Count > 0 && lessons.All(r => r?["ok"]?.GetValue<bool>() == true);
 		var report = new JsonObject
 		{
 			["version"] = Payload.Version,
