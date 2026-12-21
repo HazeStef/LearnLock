@@ -1,0 +1,136 @@
+# Builds LearnLock-Setup.exe on a real Windows machine and tests it there:
+#   unit tests, the page and every video in WebView2 (self-test), and a full silent install, check and
+#   uninstall. A tag like v1.0.0 also publishes LearnLock-Setup.exe as a GitHub release.
+name: Build, test and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Unit tests
+        run: dotnet test tests/LearnLock.Tests -c Release
+
+      - name: Build LearnLock-Setup.exe
+        shell: pwsh
+        run: |
+          $version = @()
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $version = @("-p:Version=$($env:GITHUB_REF_NAME.TrimStart('v'))") }
+          dotnet publish src/LearnLock -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true @version -o publish
+          if ($LASTEXITCODE -ne 0) { throw 'publish failed' }
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item publish/LearnLock.exe dist/LearnLock-Setup.exe
+          Get-ChildItem publish, dist | Format-Table Name, Length
+
+      - name: WebView2 Runtime
+        shell: pwsh
+        run: |
+          $id = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $keys = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$id", "HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$id"
+          $pv = $keys | ForEach-Object { (Get-ItemProperty $_ -ErrorAction SilentlyContinue).pv } | Where-Object { $_ } | Select-Object -First 1
+          if (-not $pv) {
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile wv2setup.exe
+            Start-Process .\wv2setup.exe -ArgumentList '/silent', '/install' -Wait
+            $pv = $keys | ForEach-Object { (Get-ItemProperty $_ -ErrorAction SilentlyContinue).pv } | Where-Object { $_ } | Select-Object -First 1
+          }
+          "WebView2 Runtime: $pv"
+
+      - name: Self-test (the page and every video, in WebView2)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/LearnLock-Setup.exe -ArgumentList '--selftest', "$pwd\selftest" -PassThru -Wait
+          if (Test-Path selftest/report.json) { Get-Content selftest/report.json } else { 'no report' }
+          "exit code: $($p.ExitCode)"
+          if ($p.ExitCode -eq 1) { throw 'The page did not work in WebView2 (see selftest/report.json and the screenshots).' }
+          if ($p.ExitCode -eq 2) { '::warning::A video did not play on the build machine. YouTube sometimes refuses data-centre machines; check selftest/report.json and the screenshots.' }
+
+      - name: Install, check and uninstall (silent)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Fail([string]$why) { Write-Host "::error::$why"; exit 1 }
+          net user llkid 'Ll-Test-2468!x' /add | Out-Null
+
+          $setup = (Resolve-Path dist/LearnLock-Setup.exe).Path
+          $p = Start-Process $setup -ArgumentList '--setup', '--silent', '--users', 'llkid', '--pin', '2468', '--language', 'da', '--disable-taskmanager', '--log', "$pwd\setup.log" -PassThru -Wait
+          Get-Content setup.log
+          if ($p.ExitCode -ne 0) { Fail "setup exit code $($p.ExitCode)" }
+
+          $exe = 'C:\Program Files\LearnLock\LearnLock.exe'
+          if (-not (Test-Path $exe)) { Fail 'LearnLock.exe was not installed' }
+          if (-not (Test-Path 'C:\Program Files\LearnLock\web\index.html')) { Fail 'the page was not installed' }
+          if (Get-Item $exe -Stream Zone.Identifier -ErrorAction SilentlyContinue) { Fail 'the download mark is still on the installed exe' }
+
+          $task = (schtasks /Query /TN '\LearnLock\LearnLock - llkid' /XML) -join "`n"
+          if ($LASTEXITCODE -ne 0) { Fail 'the scheduled task is missing' }
+          if (-not $task.Contains('<Arguments>--lock</Arguments>')) { Fail 'the task does not start the lock' }
+          if (-not $task.Contains('PT1M')) { Fail 'the task does not relaunch every minute' }
+
+          $config = Get-Content C:\ProgramData\LearnLock\config.json -Raw | ConvertFrom-Json
+          if (-not $config.parentPin.hash) { Fail 'no parent PIN in config.json' }
+          if ($config.language -ne 'da') { Fail 'language not saved' }
+          $acl = icacls C:\ProgramData\LearnLock | Out-String
+          $acl
+          if ($acl -notmatch 'BUILTIN\\Users:\(OI\)\(CI\)\(RX\)') { Fail 'children (Users) must have read-only access' }
+          if ($acl -match 'Everyone|Authenticated Users') { Fail 'inherited access was not removed' }
+          if (-not (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LearnLock')) { Fail 'not listed under Settings > Apps' }
+          $record = Get-Content C:\ProgramData\LearnLock\install.json -Raw | ConvertFrom-Json
+          if ($record.users[0].account -notmatch 'llkid') { Fail 'install.json does not list the child' }
+
+          $c = Start-Process $exe -ArgumentList '--check', "$pwd\check.txt" -PassThru -Wait
+          Get-Content check.txt
+          if ($c.ExitCode -ne 0) { Fail 'LearnLock.exe --check found problems' }
+
+          # Running the installer again must keep the PIN and update in place.
+          $p = Start-Process $setup -ArgumentList '--setup', '--silent', '--users', 'llkid', '--log', "$pwd\setup.log" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { Get-Content setup.log; Fail 'a second install without --pin failed' }
+          $again = Get-Content C:\ProgramData\LearnLock\config.json -Raw | ConvertFrom-Json
+          if ($again.parentPin.hash -ne $config.parentPin.hash) { Fail 'a re-install changed the PIN' }
+          if ($again.language -ne 'da') { Fail 'a re-install without --language changed the language' }
+
+          $u = Start-Process $exe -ArgumentList '--uninstall', '--silent', '--log', "$pwd\uninstall.log" -PassThru -Wait
+          Get-Content uninstall.log
+          if ($u.ExitCode -ne 0) { Fail "uninstall exit code $($u.ExitCode)" }
+          Start-Sleep -Seconds 10
+          if (Test-Path 'C:\Program Files\LearnLock') { Fail 'Program Files\LearnLock was not removed' }
+          if (Test-Path 'C:\ProgramData\LearnLock') { Fail 'ProgramData\LearnLock was not removed' }
+          schtasks /Query /TN '\LearnLock\LearnLock - llkid' 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) { Fail 'the scheduled task was not removed' }
+          if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LearnLock') { Fail 'still listed under Settings > Apps' }
+          'install, check, re-install and uninstall all worked'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LearnLock-Setup
+          path: |
+            dist/LearnLock-Setup.exe
+            selftest/
+            setup.log
+            uninstall.log
+            check.txt
+          if-no-files-found: warn
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME dist/LearnLock-Setup.exe --title "LearnLock $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md

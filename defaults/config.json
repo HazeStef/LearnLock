@@ -1,0 +1,10 @@
+{
+  "language": "en",
+  "frequency": "everyLogon",
+  "questionsPerQuiz": 10,
+  "passPercent": 70,
+  "onFail": "rewatch",
+  "offlineFallback": "quiz",
+  "captions": true,
+  "allowSlowerPlayback": true
+}

@@ -1,0 +1,10 @@
+bin/
+obj/
+out/
+publish/
+dist/
+selftest/
+*.log
+node_modules/
+.vs/
+*.user

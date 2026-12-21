@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Everything that decides whether the computer unlocks lives here, with no Windows
+       dependency, so it can be unit tested anywhere. The Windows host only shows it. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>LearnLock.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>
