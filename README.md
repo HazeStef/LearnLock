@@ -149,7 +149,7 @@ Hver ændring bygges og testes af GitHub Actions på en rigtig Windows-maskine (
 - 58 enhedstests af logikken (quiz, bedømmelse, PIN, låsetilstand, installationens beslutninger).
 - **Selvtest**: LearnLock åbner siden i WebView2 og prøver at afspille hver video; resultatet står i loggen, og skærmbilleder ligger under workflowets "Artifacts". YouTube beder ofte build-maskinen (et datacenter) om at "bekræfte, at du ikke er en robot", så en video, der ikke spiller dér, giver kun en advarsel. En kontrolvideo viser, at selve afspilleren virker. Kan en video ikke spille hjemme, står YouTubes egen forklaring i `learnlock.log`.
 - **Installation**: en testkonto oprettes, LearnLock installeres automatisk og kontrolleres (filer, rettigheder, planlagt opgave, PIN, Apps-listen), installeres igen og afinstalleres.
-- Et tag som `v1.0.1` lægger LearnLock-Setup.exe under Releases.
+- **Ny udgave**: udgiv en release på GitHub (Releases > Draft a new release, nyt tag som `v1.0.1`). Workflowet bygger og tester LearnLock-Setup.exe og hæfter den på releasen efter ca. 5 minutter.
 
 Lokalt (alle platforme med .NET 8 SDK og Node.js med Playwright):
 

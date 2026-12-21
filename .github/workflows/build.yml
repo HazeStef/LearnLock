@@ -1,12 +1,14 @@
 # Builds LearnLock-Setup.exe on a real Windows machine and tests it there:
 #   unit tests, the page and every video in WebView2 (self-test), and a full silent install, check and
-#   uninstall. A tag like v1.0.0 also publishes LearnLock-Setup.exe as a GitHub release.
+#   uninstall. Publishing a release on GitHub (or pushing a tag like v1.0.0) attaches LearnLock-Setup.exe to it.
 name: Build, test and release
 
 on:
   push:
     branches: [main]
     tags: ['v*']
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -129,10 +131,22 @@ jobs:
             check.txt
           if-no-files-found: warn
 
-      - name: Publish the release
+      - name: Attach LearnLock-Setup.exe to the release
         if: github.ref_type == 'tag'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME dist/LearnLock-Setup.exe --title "LearnLock $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag --json tagName 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            # Made on github.com: attach the file, and add the install guide if the notes were left empty.
+            gh release upload $tag dist/LearnLock-Setup.exe --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'upload failed' }
+            $body = gh release view $tag --json body --jq .body
+            if (-not $body) { gh release edit $tag --notes-file .github/release-notes.md }
+          } else {
+            gh release create $tag dist/LearnLock-Setup.exe --title "LearnLock $tag" --notes-file .github/release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw 'release failed' }
+          }
+          exit 0
