@@ -202,7 +202,7 @@ function onInit(message) {
   renderTopics();
   show('topics');
   if (SELFTEST) {
-    setTimeout(() => host.send({ type: 'selftestReady', topics: document.querySelectorAll('.topic').length }), 800);
+    setTimeout(() => host.send({ type: 'selftestReady', topics: document.querySelectorAll('.topic').length, layoutOk: cardsAreWhole() }), 800);
   }
 }
 
@@ -488,6 +488,12 @@ function selfTestReadPlayer() {
     host.send({ type: 'selftestFrameText' });
     setTimeout(() => done(['(no answer)']), 6000);
   });
+}
+
+// The cards' picture and text must reach both edges of the card: an older WebView2 once left a gap.
+function cardsAreWhole() {
+  const width = (el) => el.getBoundingClientRect().width;
+  return [...document.querySelectorAll('.topic')].every((card) => ['.topic-art', '.topic-text'].every((part) => Math.abs(width(card) - width(card.querySelector(part))) < 1.5));
 }
 
 let selfTestShotDone = null;

@@ -32,6 +32,7 @@ internal sealed class LockForm : Form
 	private readonly System.Windows.Forms.Timer _selfTestTimeout = new() { Interval = 15 * 60 * 1000 };
 	private readonly List<CoreWebView2Frame> _frames = new();
 	private int _selfTestTopics = -1;
+	private bool _selfTestLayoutOk;
 
 	/// <summary>Self-test: 0 page and all videos fine, 1 the page failed, 2 the page is fine but a video did not play.</summary>
 	public int ExitCode { get; private set; }
@@ -204,6 +205,7 @@ internal sealed class LockForm : Form
 		{
 			case "selftestReady":
 				_selfTestTopics = message["topics"]?.GetValue<int>() ?? 0;
+				_selfTestLayoutOk = message["layoutOk"]?.GetValue<bool>() ?? false;
 				await CaptureAsync(Path.Combine(dir, "topics.png"));
 				var videos = new JsonArray();
 				foreach (Video video in _content?.Topics.SelectMany(t => t.Videos) ?? Enumerable.Empty<Video>())
@@ -279,7 +281,7 @@ internal sealed class LockForm : Form
 
 		_selfTestTimeout.Stop();
 		results ??= new JsonArray();
-		bool pageOk = error is null && _content is not null && _selfTestTopics == _content.Topics.Count;
+		bool pageOk = error is null && _selfTestLayoutOk && _content is not null && _selfTestTopics == _content.Topics.Count;
 		List<JsonNode?> lessons = results.Where(r => r?["control"]?.GetValue<bool>() != true).ToList();
 		bool videosOk = lessons.Count > 0 && lessons.All(r => r?["ok"]?.GetValue<bool>() == true);
 		var report = new JsonObject
@@ -287,6 +289,7 @@ internal sealed class LockForm : Form
 			["version"] = Payload.Version,
 			["webview2"] = Program.WebView2Version(),
 			["topicsShown"] = _selfTestTopics,
+			["layoutOk"] = _selfTestLayoutOk,
 			["pageOk"] = pageOk,
 			["videosOk"] = videosOk,
 			["error"] = error,

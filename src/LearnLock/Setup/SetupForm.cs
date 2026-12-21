@@ -50,6 +50,7 @@ internal sealed class SetupForm : Form
 		AutoScaleMode = AutoScaleMode.Dpi;
 		Text = "LearnLock - installation";
 		Font = BodyFont;
+		BackColor = Color.White;
 		FormBorderStyle = FormBorderStyle.FixedDialog;
 		MaximizeBox = false;
 		StartPosition = FormStartPosition.CenterScreen;
@@ -70,7 +71,7 @@ internal sealed class SetupForm : Form
 
 		var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(12, 10, 12, 12) };
 		buttons.Controls.AddRange(new Control[] { _cancel, _next, _back });
-		var line = new Label { Dock = DockStyle.Bottom, Height = 1, BackColor = SystemColors.ControlDark };
+		var line = new Label { Dock = DockStyle.Bottom, Height = 1, BackColor = Color.FromArgb(228, 216, 255) };
 		foreach ((_, Control page) in _pages)
 		{
 			page.Visible = false;
@@ -86,6 +87,18 @@ internal sealed class SetupForm : Form
 		_next.Click += (_, _) => Next();
 		_cancel.Click += (_, _) => Close();
 		AcceptButton = _next;
+		_next.FlatStyle = FlatStyle.Flat;
+		_next.FlatAppearance.BorderSize = 0;
+		_next.BackColor = Color.FromArgb(96, 0, 224);
+		_next.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 0, 192);
+		_next.ForeColor = Color.White;
+		foreach (Button other in new[] { _back, _cancel })
+		{
+			other.FlatStyle = FlatStyle.Flat;
+			other.FlatAppearance.BorderColor = Color.FromArgb(181, 146, 255);
+			other.ForeColor = Color.FromArgb(0, 0, 81);
+		}
+
 		ShowPage(0);
 	}
 
@@ -115,7 +128,7 @@ internal sealed class SetupForm : Form
 	{
 		FlowLayoutPanel page = Column();
 		page.Controls.Add(Para("Når et barn logger ind på Windows, skal det først se en kort læringsvideo og svare på 10 spørgsmål. Med 7 rigtige kan computeren bruges."));
-		page.Controls.Add(Para("Emner: kunstig intelligens (AI), rummet og planeter, kroppen og sundhed. Videoerne er på engelsk med undertekster."));
+		page.Controls.Add(Para("Emner: kunstig intelligens (AI), rummet og planeter, kroppen og sundhed. Hvert emne har 6 eller 7 videoer på engelsk med undertekster."));
 		page.Controls.Add(Para("Du skal bruge: børnenes egne Windows-konti (standardkonti, ikke administrator) og en PIN-kode, som kun de voksne kender."));
 		if (_record is not null)
 		{
@@ -259,6 +272,7 @@ internal sealed class SetupForm : Form
 		_next.Visible = _page != 3;
 		_next.Text = _page switch { 2 => "Installer", 4 => "Luk", _ => "Næste >" };
 		_cancel.Visible = _page < 3;
+		ActiveControl = _next.Visible ? _next : null; // Enter goes on, and Annuller is never the highlighted button
 	}
 
 	private void Next()

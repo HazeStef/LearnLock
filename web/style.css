@@ -59,13 +59,15 @@ h2 { font-size: 1.95rem; }
 .hero .lead { color: var(--pale); margin-top: 0.75rem; max-width: 50rem; }
 .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
 .topic {
-  display: flex; flex-direction: column; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden;
+  /* align-items is spelled out: older WebView2 versions do not stretch the children of a button by themselves. */
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden;
   background: var(--topic, var(--indigo)); color: var(--navy); font: inherit; text-align: left; cursor: pointer;
   outline: 0.25rem solid transparent; outline-offset: 0.25rem; transition: outline-color 120ms;
 }
 .topic:hover, .topic:focus-visible { outline-color: var(--lilac); }
 .topic-art { padding: 1.1rem 1.1rem 0; margin-bottom: -1px; /* no hairline between picture and text */ }
 .topic-art svg { display: block; width: 100%; height: auto; }
+.topic-art, .topic-text { width: 100%; }
 .topic-text { display: flex; flex-direction: column; flex: 1; gap: 0.35rem; padding: 1.35rem 1.5rem 1.4rem; background: var(--white); }
 .topic-title { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .topic-blurb { font-size: 1.02rem; line-height: 1.45; color: var(--soft-ink); }

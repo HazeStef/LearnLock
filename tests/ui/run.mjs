@@ -62,7 +62,7 @@ async function run(browser, name, { language = 'en', offline = 'quiz', failIds =
     window.__fromHost = (m) => listeners.forEach((fn) => fn({ data: m }));
     // The self-test messages are answered by LockForm (C#), not the controller; this stands in for it.
     const lockForm = (m) => {
-      if (m.type === 'selftestReady') { window.__selftestTopics = m.topics; setTimeout(() => window.__fromHost({ type: 'selftestVideos', videos: videoList }), 0); }
+      if (m.type === 'selftestReady') { window.__selftestTopics = m.topics; window.__selftestLayout = m.layoutOk; setTimeout(() => window.__fromHost({ type: 'selftestVideos', videos: videoList }), 0); }
       if (m.type === 'selftestShot') setTimeout(() => window.__fromHost({ type: 'selftestShotDone' }), 0);
       if (m.type === 'selftestDone') window.__selftestResult = m;
     };
@@ -227,8 +227,9 @@ session('offline-pin-mode', { offline: 'pin', failIds: idsOf('space') }, async (
 session('selftest-flow', { path: 'index.html?selftest=1' }, async (ctx) => {
   // Here YouTube is unreachable, so every video must be reported as failed, and the run must still finish.
   await ctx.page.waitForFunction(() => window.__selftestResult, null, { timeout: 30000 });
-  const result = await ctx.page.evaluate(() => ({ topics: window.__selftestTopics, results: window.__selftestResult.results }));
+  const result = await ctx.page.evaluate(() => ({ topics: window.__selftestTopics, layout: window.__selftestLayout, results: window.__selftestResult.results }));
   check(result.topics === 3, 'self-test reports the three topics shown');
+  check(result.layout === true, 'self-test finds the topic cards whole');
   check(result.results.length === videos.size, 'self-test tries every video');
   check(result.results.every((r) => r.ok === false && /YouTube API/.test(r.error)), 'without YouTube every video is reported as not playing, with the reason');
   check(result.results.every((r) => r.youtubeId && r.expectedSeconds > 0), 'results name the video and its expected length');
