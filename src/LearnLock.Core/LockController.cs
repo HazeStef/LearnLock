@@ -119,6 +119,8 @@ public sealed class LockController
 					["blurb"] = Localized(topic.Blurb, ""),
 					["icon"] = topic.Icon,
 					["color"] = topic.Color,
+					["videos"] = topic.Videos.Count,
+					["videosSeen"] = topic.Videos.Count(v => _state.History.Contains(v.Id)),
 				});
 			}
 		}
@@ -157,6 +159,12 @@ public sealed class LockController
 	{
 		Video current = RequireVideo(videoId);
 		_log($"Video {current.Id} ({current.YoutubeId}) could not play: {code}");
+		if (code is "offline" or "timeout")
+		{
+			// YouTube itself could not be reached: every other video would fail the same way, one slow try at a time.
+			return NoVideo();
+		}
+
 		_failedVideos.Add(current.Id);
 		Video? next = VideoPicker.Pick(_topic!, _state.History, _random, _failedVideos);
 		return next is null ? NoVideo() : StartVideo(next);

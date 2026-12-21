@@ -10,6 +10,7 @@ namespace LearnLock;
 ///   LearnLock.exe --lock           the lock, started by the scheduled task at the child's sign-in
 ///   LearnLock.exe --uninstall      the uninstaller (Settings > Apps runs this)
 ///   --setup / --demo / --check REPORT / --selftest DIR (CI: the page and every video on real Windows)
+///   --setup-shots DIR (CI: a picture of each page of the installer; changes nothing)
 /// The installed copy without arguments is the lock, so tasks made by older versions keep working.
 /// </summary>
 internal static class Program
@@ -22,6 +23,7 @@ internal static class Program
 		{
 			HostMode.Setup => SetupMain.Install(options),
 			HostMode.Uninstall => SetupMain.Uninstall(options),
+			HostMode.SetupShots => SetupMain.Shots(options.ReportPath!),
 			HostMode.Check => Check(HostPaths.Resolve(options), options.ReportPath!),
 			_ => RunLock(options),
 		};
@@ -132,6 +134,7 @@ internal enum HostMode
 	Demo,
 	Check,
 	SelfTest,
+	SetupShots,
 }
 
 internal sealed class HostOptions
@@ -170,6 +173,7 @@ internal sealed class HostOptions
 				case "--demo": mode = HostMode.Demo; break;
 				case "--check" when next != "": mode = HostMode.Check; options.ReportPath = args[++i]; break;
 				case "--selftest" when next != "": mode = HostMode.SelfTest; options.ReportPath = args[++i]; break;
+				case "--setup-shots" when next != "": mode = HostMode.SetupShots; options.ReportPath = args[++i]; break;
 				case "--devtools": options.DevTools = true; break;
 				case "--data" when next != "": options.DataDir = args[++i]; break;
 

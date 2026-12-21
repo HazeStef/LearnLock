@@ -13,7 +13,7 @@ internal sealed class SetupForm : Form
 	private static readonly Font BodyFont = new("Segoe UI", 10f);
 	private static readonly Font HeadingFont = new("Segoe UI Semibold", 15f);
 
-	private readonly Label _heading = new() { Dock = DockStyle.Top, Height = 52, Font = HeadingFont, Padding = new Padding(20, 14, 20, 0) };
+	private readonly SetupHeader _heading = new() { Dock = DockStyle.Top, Height = 76, Font = HeadingFont };
 	private readonly Panel _body = new() { Dock = DockStyle.Fill, Padding = new Padding(24, 8, 24, 8) };
 	private readonly Button _back = new() { Text = "< Tilbage", AutoSize = true, MinimumSize = new Size(96, 30) };
 	private readonly Button _next = new() { Text = "Næste >", AutoSize = true, MinimumSize = new Size(96, 30) };
@@ -37,6 +37,8 @@ internal sealed class SetupForm : Form
 	private readonly RadioButton _oncePerDay = new() { Text = "Én gang om dagen (indtil lektionen er klaret)", AutoSize = true };
 	private readonly CheckBox _taskManager = new() { Text = "Slå Jobliste (Task Manager) fra på børnenes konti", AutoSize = true };
 
+	private readonly CheckBox _resetContent = new() { Text = "Erstat mine rettede videoer og spørgsmål med de nyeste", AutoSize = true };
+
 	private readonly TextBox _log = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Width = TextWidth, Height = 210, BackColor = SystemColors.Window };
 	private readonly ProgressBar _progress = new() { Style = ProgressBarStyle.Marquee, Width = TextWidth, Height = 14 };
 	private readonly Label _doneText = new() { AutoSize = true, MaximumSize = new Size(TextWidth, 0) };
@@ -51,7 +53,7 @@ internal sealed class SetupForm : Form
 		FormBorderStyle = FormBorderStyle.FixedDialog;
 		MaximizeBox = false;
 		StartPosition = FormStartPosition.CenterScreen;
-		ClientSize = new Size(640, 470);
+		ClientSize = new Size(640, 540);
 		try
 		{
 			Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
@@ -213,6 +215,11 @@ internal sealed class SetupForm : Form
 		_taskManager.Checked = _record?.Users.Any(u => u.TaskManagerDisabled) ?? false;
 		page.Controls.Add(_taskManager);
 		page.Controls.Add(Para("Lukkes LearnLock fra Jobliste, starter den igen inden for et minut. Slå Jobliste fra, hvis den heller ikke skal kunne lukkes kortvarigt."));
+		if (WindowsSetup.ContentIsEdited())
+		{
+			page.Controls.Add(_resetContent);
+		}
+
 		return page;
 	}
 
@@ -237,7 +244,9 @@ internal sealed class SetupForm : Form
 
 	// ---------- navigation ----------
 
-	private void ShowPage(int index)
+	internal int PageCount => _pages.Count;
+
+	internal void ShowPage(int index)
 	{
 		_page = Math.Clamp(index, 0, _pages.Count - 1);
 		for (int i = 0; i < _pages.Count; i++)
@@ -287,6 +296,7 @@ internal sealed class SetupForm : Form
 			Language = _language.SelectedIndex == 1 ? "da" : "en",
 			Frequency = _oncePerDay.Checked ? Frequencies.OncePerDay : Frequencies.EveryLogon,
 			DisableTaskManager = _taskManager.Checked,
+			ResetContent = _resetContent.Checked,
 		};
 		List<string> errors = SetupPlanner.Validate(choices, _pinExists);
 		if (errors.Count > 0)
@@ -340,5 +350,57 @@ internal sealed class SetupForm : Form
 		}
 
 		base.OnFormClosing(e);
+	}
+}
+
+/// <summary>The navy strip at the top: the icon and the page's heading, drawn at the screen's own scaling.</summary>
+internal sealed class SetupHeader : Panel
+{
+	private readonly Icon? _icon;
+
+	public SetupHeader()
+	{
+		SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+		BackColor = Color.FromArgb(0, 0, 81);
+		ForeColor = Color.White;
+
+		// The largest frame of our own icon file, scaled down smoothly: sharp from 100 % to 400 % scaling.
+		using Stream? stream = typeof(SetupHeader).Assembly.GetManifestResourceStream("payload/icon.ico");
+		_icon = stream is null ? null : new Icon(stream, 256, 256);
+	}
+
+	protected override void OnTextChanged(EventArgs e)
+	{
+		base.OnTextChanged(e);
+		Invalidate();
+	}
+
+	protected override void OnPaint(PaintEventArgs e)
+	{
+		base.OnPaint(e);
+		int margin = Height / 4;
+		int side = Height - (2 * margin);
+		int textLeft = margin;
+		if (_icon is not null)
+		{
+			e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+			e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+			using Bitmap bitmap = _icon.ToBitmap();
+			e.Graphics.DrawImage(bitmap, new Rectangle(margin, margin, side, side));
+			textLeft += side + (margin / 2);
+		}
+
+		var area = new Rectangle(textLeft, 0, Width - textLeft - margin, Height);
+		TextRenderer.DrawText(e.Graphics, Text, Font, area, ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+	}
+
+	protected override void Dispose(bool disposing)
+	{
+		if (disposing)
+		{
+			_icon?.Dispose();
+		}
+
+		base.Dispose(disposing);
 	}
 }

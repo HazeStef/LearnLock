@@ -16,7 +16,7 @@ internal sealed class LockForm : Form
 	// https origin: YouTube will not play an embedded video for a page without one.
 	private const string Host = "learnlock.example";
 	private const string Origin = "https://" + Host + "/";
-	private static readonly Color Background = Color.FromArgb(27, 42, 107);
+	private static readonly Color Background = Color.FromArgb(0, 0, 81);
 
 	private readonly LockController _controller;
 	private readonly LessonContent? _content;
@@ -29,7 +29,7 @@ internal sealed class LockForm : Form
 	private KeyboardBlocker? _keys;
 	private TextBox? _fallbackPin;
 	private bool _closingAllowed;
-	private readonly System.Windows.Forms.Timer _selfTestTimeout = new() { Interval = 8 * 60 * 1000 };
+	private readonly System.Windows.Forms.Timer _selfTestTimeout = new() { Interval = 15 * 60 * 1000 };
 	private readonly List<CoreWebView2Frame> _frames = new();
 	private int _selfTestTopics = -1;
 
@@ -84,7 +84,7 @@ internal sealed class LockForm : Form
 
 		if (SelfTest)
 		{
-			_selfTestTimeout.Tick += (_, _) => FinishSelfTest(null, "timeout: the page did not finish within 8 minutes");
+			_selfTestTimeout.Tick += (_, _) => FinishSelfTest(null, "timeout: the page did not finish within 15 minutes");
 			_selfTestTimeout.Start();
 		}
 
@@ -410,7 +410,7 @@ internal sealed class LockForm : Form
 		}
 
 		_blockers.Clear();
-		string text = _controller.Language == "da" ? "Gør dagens lektion færdig på hovedskærmen 🙂" : "Finish today's lesson on the main screen 🙂";
+		string text = _controller.Language == "da" ? "Gør dagens lektion færdig på hovedskærmen" : "Finish today's lesson on the main screen";
 		foreach (Screen screen in Screen.AllScreens.Where(s => !s.Primary))
 		{
 			var blocker = new Form
@@ -468,7 +468,7 @@ internal sealed class LockForm : Form
 		var pin = new TextBox { UseSystemPasswordChar = true, MaxLength = PinHasher.MaxLength, Font = new Font("Segoe UI", 22f), Width = 240 };
 		_fallbackPin = pin;
 		var ok = new Button { Text = danish ? "Lås op" : "Unlock", Font = new Font("Segoe UI", 16f), AutoSize = true, BackColor = Color.White };
-		var message = new Label { ForeColor = Color.FromArgb(255, 212, 59), Font = new Font("Segoe UI", 14f), AutoSize = true };
+		var message = new Label { ForeColor = Color.FromArgb(181, 146, 255), Font = new Font("Segoe UI", 14f), AutoSize = true };
 		ok.Click += (_, _) =>
 		{
 			string? reply = _controller.Handle(new JsonObject { ["type"] = "pin", ["pin"] = pin.Text }.ToJsonString());

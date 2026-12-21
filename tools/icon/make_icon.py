@@ -1,33 +1,60 @@
-"""Draws LearnLock's icon (a padlock with a play button, our own design) into src/LearnLock/LearnLock.ico."""
+"""Draws LearnLock's icon (a padlock with a play button, our own design) into src/LearnLock/LearnLock.ico.
+
+Every size is drawn on its own at 16 times its size and scaled down, so edges are smooth, and the small sizes
+get bolder, simpler shapes instead of a shrunken large picture.
+"""
+import io
+import struct
 import sys
+
 from PIL import Image, ImageDraw
 
-def draw(size):
-    s = size / 256
-    img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    # Rounded square background, the page's blue to purple.
-    top, bottom = (47, 71, 168), (74, 42, 140)
-    for y in range(size):
-        t = y / max(1, size - 1)
-        col = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,)
-        d.line([(0, y), (size, y)], fill=col)
-    mask = Image.new('L', (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=int(52 * s), fill=255)
-    img.putalpha(mask)
-    d = ImageDraw.Draw(img)
-    # Shackle
-    w = max(2, int(22 * s))
-    d.arc([int(78 * s), int(34 * s), int(178 * s), int(150 * s)], 180, 360, fill=(255, 212, 59, 255), width=w)
-    d.line([(int(78 * s) + w // 2, int(92 * s)), (int(78 * s) + w // 2, int(120 * s))], fill=(255, 212, 59, 255), width=w)
-    d.line([(int(178 * s) - w // 2, int(92 * s)), (int(178 * s) - w // 2, int(120 * s))], fill=(255, 212, 59, 255), width=w)
-    # Body
-    d.rounded_rectangle([int(54 * s), int(112 * s), int(202 * s), int(222 * s)], radius=int(22 * s), fill=(255, 255, 255, 255))
-    # Play triangle
-    d.polygon([(int(112 * s), int(138 * s)), (int(112 * s), int(196 * s)), (int(162 * s), int(167 * s))], fill=(47, 111, 237, 255))
-    return img
+NAVY, VIOLET, LILAC, WHITE = (0, 0, 81), (96, 0, 224), (181, 146, 255), (255, 255, 255)
+SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
+OVER = 16
 
-sizes = [16, 24, 32, 48, 64, 128, 256]
-images = [draw(n) for n in sizes]
-images[-1].save(sys.argv[1], format='ICO', sizes=[(n, n) for n in sizes], append_images=images[:-1])
-images[-1].save(sys.argv[1].replace('.ico', '-256.png'))
+
+def draw(size):
+    side = min(size * OVER, 4096)
+    u = side / 256
+    small = size <= 24
+    img = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    box = lambda x0, y0, x1, y1: [x0 * u, y0 * u, x1 * u - 1, y1 * u - 1]
+    d.rounded_rectangle(box(0, 0, 256, 256), radius=56 * u, fill=NAVY)
+    w = 30 if small else 22
+    d.arc(box(72, 30, 184, 142), 180, 360, fill=LILAC, width=round(w * u))
+    d.rectangle(box(72, 84, 72 + w, 124), fill=LILAC)
+    d.rectangle(box(184 - w, 84, 184, 124), fill=LILAC)
+    d.rounded_rectangle(box(44, 108, 212, 226), radius=24 * u, fill=WHITE)
+    tri = [(100, 128), (100, 206), (168, 167)] if small else [(106, 134), (106, 200), (162, 167)]
+    d.polygon([(x * u, y * u) for x, y in tri], fill=VIOLET)
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def write_ico(path, images):
+    # Written by hand: Pillow would scale all sizes from one picture instead of using ours.
+    blobs = []
+    for im in images:
+        buf = io.BytesIO()
+        im.save(buf, 'PNG', optimize=True)
+        blobs.append(buf.getvalue())
+    offset = 6 + 16 * len(images)
+    out = struct.pack('<HHH', 0, 1, len(images))
+    for im, blob in zip(images, blobs):
+        n = im.width % 256
+        out += struct.pack('<BBBBHHII', n, n, 0, 0, 1, 32, len(blob), offset)
+        offset += len(blob)
+    with open(path, 'wb') as f:
+        f.write(out + b''.join(blobs))
+
+
+frames = [draw(n) for n in SIZES]
+write_ico(sys.argv[1], frames)
+if len(sys.argv) > 2:  # a contact sheet to look at
+    sheet = Image.new('RGB', (sum(SIZES) + 10 * len(SIZES), 256), (236, 236, 240))
+    x = 5
+    for f in frames:
+        sheet.paste(f, (x, 0), f)
+        x += f.width + 10
+    sheet.save(sys.argv[2])

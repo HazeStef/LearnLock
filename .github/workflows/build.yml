@@ -63,6 +63,15 @@ jobs:
           if ($p.ExitCode -eq 2) { '::warning::A video did not play on the build machine. YouTube sometimes refuses data-centre machines; see playerText in the report above.' }
           exit 0
 
+      - name: Pictures of the installer and the page (in the log, as base64)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/LearnLock-Setup.exe -ArgumentList '--setup-shots', "$pwd\selftest" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "setup-shots exit code $($p.ExitCode)" }
+          foreach ($f in Get-ChildItem selftest/setup-*.png, selftest/topics.png) {
+            "PNG $($f.Name) $([Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName)))"
+          }
+
       - name: Install, check and uninstall (silent)
         shell: pwsh
         run: |

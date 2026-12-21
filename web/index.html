@@ -7,13 +7,14 @@
      https://learnlock.example so there is a proper origin to send. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>LearnLock</title>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="orbits" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor"><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="115"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/><circle cx="105" cy="71" r="7" fill="#6000e0" stroke="none"/><circle cx="133" cy="107" r="4" fill="#b592ff" stroke="none"/></svg></div>
 <main id="app">
 
-  <section class="screen" data-screen="loading">
-    <div class="center">
+  <section class="screen moment on-dark" data-screen="loading">
+    <div class="spin-box">
       <div class="spinner" aria-hidden="true"></div>
       <p class="lead" data-t="loading"></p>
     </div>
@@ -26,25 +27,29 @@
     </header>
     <div class="topic-grid" id="topic-grid"></div>
     <ol class="steps" aria-label="How it works">
-      <li><span class="step-icon">🎬</span><span data-t="step1"></span></li>
-      <li><span class="step-icon">❓</span><span data-t="step2"></span></li>
-      <li><span class="step-icon">🔓</span><span data-t="step3"></span></li>
+      <li><span class="icon" data-art="play"></span><span data-t="step1"></span></li>
+      <li><span class="icon" data-art="quiz"></span><span data-t="step2"></span></li>
+      <li><span class="icon" data-art="unlock"></span><span data-t="step3"></span></li>
     </ol>
   </section>
 
   <section class="screen" data-screen="video">
    <div class="player-wrap">
     <div class="video-head">
+      <div>
+        <h2 id="video-title"></h2>
+        <p class="muted" id="video-channel"></p>
+      </div>
       <span class="chip" id="video-topic"></span>
-      <h2 id="video-title"></h2>
-      <p class="muted" id="video-channel"></p>
     </div>
     <div class="player-frame">
       <div id="player"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
-    <div class="watch-progress" aria-hidden="true"><div class="watch-bar" id="watch-bar"></div></div>
-    <p class="watch-text" id="watch-text"></p>
+    <div class="watch-line">
+      <div class="watch-progress" aria-hidden="true"><div class="watch-bar" id="watch-bar"></div></div>
+      <p class="watch-text" id="watch-text"></p>
+    </div>
     <div class="video-foot">
       <p class="muted" id="video-hint"></p>
       <button class="btn ghost" id="video-change" data-t="changeTopic"></button>
@@ -52,9 +57,9 @@
    </div>
   </section>
 
-  <section class="screen" data-screen="ready">
-    <div class="center card narrow">
-      <div class="big-emoji" aria-hidden="true">🎉</div>
+  <section class="screen moment" data-screen="ready">
+    <div class="card">
+      <div class="picture" data-art="ready"></div>
       <h2 data-t="readyTitle"></h2>
       <p class="lead" id="ready-text"></p>
       <button class="btn primary big" id="ready-go" data-t="startQuiz"></button>
@@ -78,40 +83,41 @@
 
   <section class="screen" data-screen="result">
     <div class="card result-card">
-      <div class="big-emoji" id="result-emoji" aria-hidden="true"></div>
-      <h2 id="result-title"></h2>
       <div class="score" id="result-score"></div>
-      <p class="lead" id="result-text"></p>
-      <div class="review" id="result-review"></div>
-      <button class="btn primary big" id="result-go"></button>
+      <div class="result-main">
+        <h2 id="result-title"></h2>
+        <p class="lead" id="result-text"></p>
+        <div class="review" id="result-review"></div>
+        <button class="btn primary big" id="result-go"></button>
+      </div>
     </div>
   </section>
 
-  <section class="screen" data-screen="novideo">
-    <div class="center card narrow">
-      <div class="big-emoji" aria-hidden="true">📡</div>
+  <section class="screen moment" data-screen="novideo">
+    <div class="card">
+      <div class="picture" data-art="offline"></div>
       <h2 data-t="noVideoTitle"></h2>
       <p class="lead" id="novideo-text"></p>
       <div class="button-row">
         <button class="btn primary" id="novideo-retry" data-t="tryAgain"></button>
         <button class="btn ghost" id="novideo-topics" data-t="changeTopic"></button>
-        <button class="btn secondary" id="novideo-quiz" data-t="quizWithoutVideo"></button>
+        <button class="btn ghost" id="novideo-quiz" data-t="quizWithoutVideo"></button>
       </div>
     </div>
   </section>
 
-  <section class="screen" data-screen="fatal">
-    <div class="center card narrow">
-      <div class="big-emoji" aria-hidden="true">🛠️</div>
+  <section class="screen moment" data-screen="fatal">
+    <div class="card">
+      <div class="picture" data-art="broken"></div>
       <h2 data-t="fatalTitle"></h2>
       <p class="lead" data-t="fatalText"></p>
       <p class="muted small" id="fatal-detail"></p>
     </div>
   </section>
 
-  <section class="screen" data-screen="bye">
-    <div class="center">
-      <div class="big-emoji" aria-hidden="true">👋</div>
+  <section class="screen moment on-dark" data-screen="bye">
+    <div>
+      <div class="picture bye-picture" data-art="unlocked"></div>
       <h1 data-t="byeTitle"></h1>
     </div>
   </section>
@@ -129,6 +135,7 @@
   </div>
 </div>
 
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

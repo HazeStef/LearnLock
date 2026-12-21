@@ -127,6 +127,18 @@ public class SetupTests
 	}
 
 	[Fact]
+	public void AnUpdateBringsNewVideosUnlessTheParentEditedThem()
+	{
+		string hash = SetupPlanner.ContentHash("{ \"topics\": [] }\n");
+		Assert.True(SetupPlanner.ReplaceContent(null, null, reset: false), "first install");
+		Assert.True(SetupPlanner.ReplaceContent("{ \"topics\": [] }\n", hash, reset: false), "untouched since the last install");
+		Assert.True(SetupPlanner.ReplaceContent("{ \"topics\": [] }\r\n", hash, reset: false), "only the line endings differ");
+		Assert.False(SetupPlanner.ReplaceContent("{ \"topics\": [1] }\n", hash, reset: false), "edited by the parent");
+		Assert.False(SetupPlanner.ReplaceContent("{ \"topics\": [] }\n", null, reset: false), "unknown origin counts as edited");
+		Assert.True(SetupPlanner.ReplaceContent("{ \"topics\": [1] }\n", hash, reset: true), "the parent asked for it");
+	}
+
+	[Fact]
 	public void RecordSurvivesARoundTrip()
 	{
 		string path = Path.Combine(Path.GetTempPath(), $"learnlock-{Guid.NewGuid():N}.json");

@@ -9,6 +9,9 @@ public sealed class InstallRecord
 	public string InstallDir { get; set; } = "";
 	public string Version { get; set; } = "";
 	public List<InstalledChild> Users { get; set; } = new();
+
+	/// <summary>SHA-256 of the content.json the installer wrote: if the file still matches, no parent has edited it.</summary>
+	public string? ContentHash { get; set; }
 }
 
 public sealed class InstalledChild
@@ -80,6 +83,16 @@ public static class SetupPlanner
 		return config;
 	}
 
+	/// <summary>
+	/// An update brings its new videos along, unless the parent has edited content.json: their work is
+	/// only replaced when they ask for it. Without a recorded hash the file is treated as edited.
+	/// </summary>
+	public static bool ReplaceContent(string? currentText, string? recordedHash, bool reset) =>
+		reset || currentText is null || (recordedHash is not null && string.Equals(ContentHash(currentText), recordedHash, StringComparison.OrdinalIgnoreCase));
+
+	public static string ContentHash(string text) =>
+		Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text.ReplaceLineEndings("\n"))));
+
 	public static List<string> Validate(SetupChoices choices, bool pinAlreadySet)
 	{
 		var errors = new List<string>();
@@ -114,11 +127,12 @@ public static class SetupPlanner
 		wantOff ? apply(true) || wasOff
 		: wasOff && !apply(false);
 
-	public static InstallRecord Record(SetupChoices choices, string installDir, string version, Func<LocalAccount, bool> taskManagerOffNow) =>
+	public static InstallRecord Record(SetupChoices choices, string installDir, string version, Func<LocalAccount, bool> taskManagerOffNow, string? contentHash = null) =>
 		new()
 		{
 			InstallDir = installDir,
 			Version = version,
+			ContentHash = contentHash,
 			Users = choices.Children.Select(c => new InstalledChild { Account = c.Account, Sid = c.Sid, TaskManagerDisabled = taskManagerOffNow(c) }).ToList(),
 		};
 

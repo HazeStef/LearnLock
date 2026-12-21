@@ -10,12 +10,12 @@ const STRINGS = {
     step1: 'Watch the whole video',
     step2: 'Answer {n} questions',
     step3: '{k} right = unlocked',
-    choose: 'Choose this',
+    seen: '{a} of {b} videos watched',
     changeTopic: 'Choose another topic',
     watched: 'Watched {a} of {b}',
     videoHint: 'You can pause and go back, but not skip ahead.',
-    videoHintSlow: 'You can pause and go back, but not skip ahead. Tip: the ⚙ button can slow the video down.',
-    noSkipping: 'No skipping ahead! 🙂',
+    videoHintSlow: 'You can pause and go back, but not skip ahead. Too fast? Slow it down with the gear button.',
+    noSkipping: 'No skipping ahead!',
     noFaster: 'Normal speed or slower, please.',
     readyTitle: 'You watched the whole video!',
     readyText: 'Now {n} questions about it. You need {k} right answers.',
@@ -60,12 +60,12 @@ const STRINGS = {
     step1: 'Se hele videoen',
     step2: 'Svar på {n} spørgsmål',
     step3: '{k} rigtige = låst op',
-    choose: 'Vælg',
+    seen: '{a} af {b} videoer set',
     changeTopic: 'Vælg et andet emne',
     watched: 'Set {a} af {b}',
     videoHint: 'Du kan sætte på pause og spole tilbage, men ikke springe frem.',
-    videoHintSlow: 'Du kan sætte på pause og spole tilbage, men ikke springe frem. Tip: ⚙-knappen kan gøre videoen langsommere.',
-    noSkipping: 'Ingen spring frem! 🙂',
+    videoHintSlow: 'Du kan sætte på pause og spole tilbage, men ikke springe frem. For hurtigt? Gør den langsommere med tandhjulet.',
+    noSkipping: 'Du kan ikke springe frem!',
     noFaster: 'Normal hastighed eller langsommere, tak.',
     readyTitle: 'Du har set hele videoen!',
     readyText: 'Nu kommer {n} spørgsmål om den. Du skal have {k} rigtige.',
@@ -216,11 +216,18 @@ function renderTopics() {
     card.className = 'topic';
     card.type = 'button';
     card.style.setProperty('--topic', topic.color);
-    card.innerHTML = '<span class="topic-icon"></span><span class="topic-title"></span><span class="topic-blurb"></span><span class="topic-go"></span>';
-    card.querySelector('.topic-icon').textContent = topic.icon;
+    card.innerHTML = '<span class="topic-art"></span><span class="topic-text"><span class="topic-title"></span><span class="topic-blurb"></span>'
+      + '<span class="topic-foot"><span><span class="pips"></span><span class="topic-seen"></span></span><span class="go" data-art="arrow"></span></span></span>';
+    card.querySelector('.topic-art').innerHTML = art(topic.icon);
     card.querySelector('.topic-title').textContent = topic.title;
     card.querySelector('.topic-blurb').textContent = topic.blurb;
-    card.querySelector('.topic-go').textContent = `${T.choose} →`;
+    card.querySelector('.topic-seen').textContent = fmt(T.seen, { a: topic.videosSeen, b: topic.videos });
+    for (let i = 0; i < topic.videos; i++) {
+      const pip = document.createElement('span');
+      pip.className = `pip${i < topic.videosSeen ? ' seen' : ''}`;
+      card.querySelector('.pips').appendChild(pip);
+    }
+    paintArt(card);
     card.addEventListener('click', () => chooseTopic(topic));
     grid.appendChild(card);
   }
@@ -249,7 +256,7 @@ function onLesson(message) {
 function playLesson() {
   stopPlayer();
   const video = state.lesson;
-  $('video-topic').textContent = `${state.topic.icon} ${state.topic.title}`;
+  $('video-topic').textContent = state.topic.title;
   $('video-title').textContent = video.title;
   $('video-channel').textContent = video.channel;
   $('video-hint').textContent = state.config.allowSlowerPlayback ? T.videoHintSlow : T.videoHint;
@@ -431,7 +438,8 @@ class FakeLesson {
   constructor(container, video, callbacks, options) {
     this.destroyed = false;
     const seconds = options.seconds || 2;
-    container.innerHTML = '<div class="fake-player">▶ Test video</div>';
+    container.innerHTML = '<div class="fake-player"><span class="icon" data-art="play"></span></div>';
+    paintArt(container);
     if ((options.failIds || []).includes(video.youtubeId)) {
       setTimeout(() => !this.destroyed && callbacks.failed(150), 50);
       return;
@@ -461,8 +469,9 @@ async function runSelfTest(videos) {
   const results = [];
   for (const video of videos) {
     const result = await selfTestVideo(video, 'https://www.youtube-nocookie.com');
-    if (!result.ok) {
-      // Does the privacy-enhanced host matter? Try the normal one too.
+    const botCheck = (result.playerText || []).some((text) => /not a bot/i.test(text));
+    if (!result.ok && !botCheck) {
+      // Does the privacy-enhanced host matter? Try the normal one too (no use when YouTube refuses the machine).
       const again = await selfTestVideo(video, 'https://www.youtube.com');
       result.withYoutubeCom = { ok: again.ok, error: again.error, playerText: again.playerText };
     }
@@ -642,30 +651,27 @@ function onResult(message) {
   const values = { c: message.correct, n: message.total, k: message.required };
   const review = $('result-review');
   review.textContent = '';
-  $('result-score').textContent = `${message.correct} / ${message.total}`;
-  $('result-score').className = `score ${message.passed ? 'good' : 'bad'}`;
+  $('result-score').innerHTML = scoreRing(message.correct, message.total, message.required);
 
   if (message.passed) {
-    $('result-emoji').textContent = message.correct === message.total ? '🏆' : '🎉';
     $('result-title').textContent = T.passTitle;
     const missed = message.review.filter((r) => !r.isCorrect);
     $('result-text').textContent = `${fmt(T.passText, values)} ${missed.length ? T.passReview : T.passAll}`;
     for (const item of missed) {
       const q = byId.get(item.questionId);
       review.appendChild(reviewItem(q.text, [
-        fmt(T.yourAnswer, { a: q.options[item.chosen] }),
-        fmt(T.rightAnswer, { a: q.options[item.correctOption] }),
-      ], 'wrong'));
+        { kind: 'wrong', icon: 'cross', text: fmt(T.yourAnswer, { a: q.options[item.chosen] }) },
+        { kind: 'right', icon: 'check', text: fmt(T.rightAnswer, { a: q.options[item.correctOption] }) },
+      ]));
     }
     $('result-go').textContent = T.goToComputer;
     $('result-go').onclick = finish;
   } else {
     const rewatch = message.next === 'rewatch';
-    $('result-emoji').textContent = '💪';
     $('result-title').textContent = T.failTitle;
     $('result-text').textContent = `${fmt(T.failText, values)} ${rewatch ? T.failRewatch : T.failRetry}`;
     for (const id of message.wrongQuestionIds) {
-      review.appendChild(reviewItem(byId.get(id).text, [], 'wrong'));
+      review.appendChild(reviewItem(byId.get(id).text, []));
     }
     $('result-go').textContent = rewatch ? T.watchAgain : T.tryNewQuiz;
     $('result-go').onclick = rewatch ? playLesson : () => host.send({ type: 'retryQuiz' });
@@ -673,17 +679,18 @@ function onResult(message) {
   show('result');
 }
 
-function reviewItem(question, lines, kind) {
+function reviewItem(question, lines) {
   const item = document.createElement('div');
-  item.className = `review-item ${kind}`;
+  item.className = 'review-item';
   const q = document.createElement('div');
   q.className = 'review-q';
   q.textContent = question;
   item.appendChild(q);
   for (const line of lines) {
     const a = document.createElement('div');
-    a.className = 'review-a';
-    a.textContent = line;
+    a.className = `review-a ${line.kind}`;
+    a.innerHTML = `<span class="icon">${art(line.icon)}</span>`;
+    a.append(line.text);
     item.appendChild(a);
   }
   return item;
@@ -726,7 +733,8 @@ function buildKeypad() {
     button.type = 'button';
     button.className = `key${key === 'ok' ? ' ok' : ''}`;
     button.dataset.key = key;
-    button.textContent = key === 'ok' ? T.ok : key;
+    if (key === '⌫') button.innerHTML = `<span class="icon">${art('erase')}</span>`;
+    else button.textContent = key === 'ok' ? T.ok : key;
     button.addEventListener('click', () => pressKey(key));
     pad.appendChild(button);
   }
@@ -827,6 +835,7 @@ function wire() {
   document.addEventListener('dragstart', (event) => event.preventDefault());
 }
 
+paintArt();
 wire();
 applyStrings();
 show('loading');

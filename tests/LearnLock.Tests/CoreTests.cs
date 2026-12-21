@@ -155,7 +155,29 @@ public class ShippedFilesTests
 	{
 		LessonContent content = Storage.LoadContent(DefaultsFile("content.json"), 10).Value!;
 		Assert.Equal(new[] { "ai", "space", "body" }, content.Topics.Select(t => t.Id));
-		Assert.All(content.Topics, t => Assert.True(t.Videos.Count >= 2, $"{t.Id} should have two videos so a retry can differ"));
+		Assert.All(content.Topics, t => Assert.True(t.Videos.Count >= 6, $"{t.Id} should have at least six videos"));
+		Assert.True(content.Topics.Sum(t => t.Videos.Count) >= 16);
+	}
+
+	[Fact]
+	public void NoVideoWithAStrobeWarningIsUsed()
+	{
+		// TED warns of strobing light at 1:52 in this one, and a child in the lock cannot skip past it.
+		LessonContent content = Storage.LoadContent(DefaultsFile("content.json"), 10).Value!;
+		Assert.DoesNotContain(content.Topics.SelectMany(t => t.Videos), v => v.YoutubeId == "0yCJMt9Mx9c");
+		Assert.Equal(content.Topics.Sum(t => t.Videos.Count), content.Topics.SelectMany(t => t.Videos).Select(v => v.YoutubeId).Distinct().Count());
+	}
+
+	[Fact]
+	public void GuessingByLengthOrPlaceDoesNotPass()
+	{
+		LessonContent content = Storage.LoadContent(DefaultsFile("content.json"), 10).Value!;
+		foreach (Video video in content.Topics.SelectMany(t => t.Videos))
+		{
+			Assert.Equal(12, video.Questions.Count);
+			int longest = video.Questions.Count(q => q.Options.Select((o, i) => (o.Length, i)).Max().i == q.Answer);
+			Assert.True(longest <= 8, $"{video.Id}: the longest answer is right {longest} times of 12");
+		}
 	}
 
 	[Fact]

@@ -49,6 +49,11 @@ internal static class WindowsSetup
 	public static bool PinAlreadySet() =>
 		File.Exists(InstallLocation.ConfigFile) && PinHasher.IsConfigured(Storage.LoadConfig(InstallLocation.ConfigFile).Value?.ParentPin);
 
+	/// <summary>True when content.json is there and is not the one the installer wrote: the parent has edited it.</summary>
+	public static bool ContentIsEdited() =>
+		File.Exists(InstallLocation.ContentFile)
+		&& !SetupPlanner.ReplaceContent(File.ReadAllText(InstallLocation.ContentFile), ReadRecord()?.ContentHash, reset: false);
+
 	public static AppConfig? CurrentConfig() =>
 		File.Exists(InstallLocation.ConfigFile) ? Storage.LoadConfig(InstallLocation.ConfigFile).Value : null;
 
@@ -87,9 +92,18 @@ internal static class WindowsSetup
 		Directory.CreateDirectory(InstallLocation.DataDir);
 		AppConfig config = SetupPlanner.MergeConfig(CurrentConfig(), choices);
 		File.WriteAllText(InstallLocation.ConfigFile, SetupPlanner.Serialize(config));
-		if (choices.ResetContent || !File.Exists(InstallLocation.ContentFile))
+		string? currentContent = File.Exists(InstallLocation.ContentFile) ? File.ReadAllText(InstallLocation.ContentFile) : null;
+		string? contentHash = previous?.ContentHash;
+		if (SetupPlanner.ReplaceContent(currentContent, contentHash, choices.ResetContent))
 		{
-			File.WriteAllText(InstallLocation.ContentFile, Payload.ReadText("defaults/content.json"));
+			string shipped = Payload.ReadText("defaults/content.json");
+			File.WriteAllText(InstallLocation.ContentFile, shipped);
+			contentHash = SetupPlanner.ContentHash(shipped);
+			say("  Videoer og spørgsmål: de nyeste er lagt ind");
+		}
+		else
+		{
+			say("  Videoer og spørgsmål: dine egne rettelser er bevaret");
 		}
 
 		// Administrators and SYSTEM may change the files; ordinary users (the children) may only read them.
@@ -129,7 +143,7 @@ internal static class WindowsSetup
 			say($"  {child.Account}: starter ved login{(choices.RelaunchMinutes > 0 ? " og igen hvert minut, hvis den lukkes" : "")}{(off ? ", Jobliste slået fra" : "")}");
 		}
 
-		InstallRecord record = SetupPlanner.Record(choices, InstallLocation.InstallDir, Payload.Version, c => taskManagerOff.Contains(c.Sid));
+		InstallRecord record = SetupPlanner.Record(choices, InstallLocation.InstallDir, Payload.Version, c => taskManagerOff.Contains(c.Sid), contentHash);
 		File.WriteAllText(InstallLocation.RecordFile, SetupPlanner.Serialize(record));
 
 		say("Tilføjer LearnLock under Indstillinger > Apps...");

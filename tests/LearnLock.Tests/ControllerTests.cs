@@ -169,7 +169,6 @@ public class ControllerTests
 	{
 		var rig = new Rig();
 		JsonObject lesson = rig.Send(new { type = "chooseTopic", topicId = "ai" });
-		lesson = rig.Send(new { type = "videoFailed", videoId = (string)lesson["video"]!["id"]!, code = "offline" });
 		JsonObject none = rig.Send(new { type = "videoFailed", videoId = (string)lesson["video"]!["id"]!, code = "offline" });
 		Assert.Equal("noVideo", Type(none));
 		Assert.True((bool)none["canTakeQuiz"]!);
@@ -184,11 +183,39 @@ public class ControllerTests
 	}
 
 	[Fact]
+	public void WhenEveryVideoOfTheTopicIsRefusedTheChildIsTold()
+	{
+		var rig = new Rig();
+		var tried = new HashSet<string>();
+		JsonObject reply = rig.Send(new { type = "chooseTopic", topicId = "space" });
+		while (Type(reply) == "lesson")
+		{
+			string id = (string)reply["video"]!["id"]!;
+			Assert.True(tried.Add(id), "no video is tried twice");
+			reply = rig.Send(new { type = "videoFailed", videoId = id, code = 150 });
+		}
+
+		Assert.Equal("noVideo", Type(reply));
+		Assert.Equal(rig.Content.Topics.Single(t => t.Id == "space").Videos.Count, tried.Count);
+	}
+
+	[Fact]
+	public void TheTopicCardsCountWatchedVideos()
+	{
+		var rig = new Rig();
+		string videoId = (string)rig.Send(new { type = "chooseTopic", topicId = "ai" })["video"]!["id"]!;
+		rig.Send(new { type = "videoWatched", videoId });
+		rig.Send(new { type = "videoWatched", videoId });
+		JsonNode ai = rig.Send(new { type = "hello" })["topics"]![0]!;
+		Assert.Equal(6, (int)ai["videos"]!);
+		Assert.Equal(1, (int)ai["videosSeen"]!);
+	}
+
+	[Fact]
 	public void WithoutInternetInPinModeOnlyAParentHelps()
 	{
 		var rig = new Rig(c => c.OfflineFallback = OfflineModes.Pin);
 		JsonObject lesson = rig.Send(new { type = "chooseTopic", topicId = "ai" });
-		lesson = rig.Send(new { type = "videoFailed", videoId = (string)lesson["video"]!["id"]!, code = "offline" });
 		JsonObject none = rig.Send(new { type = "videoFailed", videoId = (string)lesson["video"]!["id"]!, code = "offline" });
 		Assert.False((bool)none["canTakeQuiz"]!);
 		Assert.Equal("error", Type(rig.Send(new { type = "startQuizOffline" })));

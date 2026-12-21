@@ -65,6 +65,26 @@ internal static class SetupMain
 		}
 	}
 
+	/// <summary>Draws every page of the installer to DIR, so its look can be checked without clicking through it.</summary>
+	public static int Shots(string dir)
+	{
+		ApplicationConfiguration.Initialize();
+		Directory.CreateDirectory(dir);
+		using var form = new SetupForm();
+		form.Show();
+		for (int page = 0; page < form.PageCount; page++)
+		{
+			form.ShowPage(page);
+			form.Refresh();
+			Application.DoEvents();
+			using var picture = new Bitmap(form.Width, form.Height);
+			form.DrawToBitmap(picture, new Rectangle(Point.Empty, form.Size));
+			picture.Save(Path.Combine(dir, $"setup-{page + 1}.png"), System.Drawing.Imaging.ImageFormat.Png);
+		}
+
+		return 0;
+	}
+
 	private static int Elevate(HostOptions options, string mode)
 	{
 		if (options.Silent)

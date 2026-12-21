@@ -3,135 +3,17 @@
   // from config.json). Every quiz draws questions at random from the pool and shuffles the options.
   // "answer" is the number of the right option, counting from 0. "seconds" is the video's length.
   // Check your edits with:  LearnLock.exe --check "%ProgramData%\LearnLock\check.txt"
+  // "icon" is one of the built-in pictures: "ai", "space", "body" or "book".
+  // "icon" is one of the built-in pictures: "ai", "space", "body" or "book".
+  // "icon" is one of the built-in pictures: "ai", "space", "body" or "book".
   "topics": [
     {
       "id": "ai",
       "title": { "en": "Artificial Intelligence", "da": "Kunstig intelligens" },
       "blurb": { "en": "How do computers learn and talk like us?", "da": "Hvordan lærer computere, og kan de snakke som os?" },
-      "icon": "🤖",
-      "color": "#7048E8",
+      "icon": "ai",
+      "color": "#4000C0",
       "videos": [
-        {
-          "id": "ai-how-ai-learns",
-          "youtubeId": "0yCJMt9Mx9c",
-          "title": "How does artificial intelligence learn?",
-          "channel": "TED-Ed (Briana Brownell)",
-          "seconds": 280,
-          "questions": [
-            {
-              "id": "q01",
-              "text": "The video says many AI programs are \"self-taught\". What does that mean?",
-              "options": [
-                "They start with simple instructions and build their own rules and strategies",
-                "A person types every single answer into them by hand",
-                "They copy their answers from other computers",
-                "They read a book about the topic once"
-              ],
-              "answer": 0
-            },
-            {
-              "id": "q02",
-              "text": "How many main types of machine learning does the video explain?",
-              "options": ["Two", "Three", "Five", "Ten"],
-              "answer": 1
-            },
-            {
-              "id": "q03",
-              "text": "Which type of learning looks for patterns in data without a person telling it what to look for?",
-              "options": ["Unsupervised learning", "Supervised learning", "Reinforcement learning", "Homework learning"],
-              "answer": 0
-            },
-            {
-              "id": "q04",
-              "text": "In the video's hospital example, what does unsupervised learning do with the patients' information?",
-              "options": [
-                "It finds groups of patients that are similar",
-                "It writes letters to the patients",
-                "It decides which doctor to hire",
-                "It deletes the information"
-              ],
-              "answer": 0
-            },
-            {
-              "id": "q05",
-              "text": "In supervised learning, what do people do?",
-              "options": [
-                "Nothing at all, the computer is alone",
-                "They check the program's answers and help correct it",
-                "They switch the computer off when it is wrong",
-                "They give the computer more electricity"
-              ],
-              "answer": 1
-            },
-            {
-              "id": "q06",
-              "text": "How does reinforcement learning get better?",
-              "options": [
-                "By getting feedback again and again on what it tries",
-                "By reading the whole internet once",
-                "By sleeping at night like people do",
-                "By being built with a bigger screen"
-              ],
-              "answer": 0
-            },
-            {
-              "id": "q07",
-              "text": "In the video, what are reinforcement learning programs used for at the hospital?",
-              "options": [
-                "Testing different treatment plans by simulating how patients might respond",
-                "Cooking food for the patients",
-                "Cleaning the floors",
-                "Driving the ambulances"
-              ],
-              "answer": 0
-            },
-            {
-              "id": "q08",
-              "text": "What does the video say about the three types of learning?",
-              "options": [
-                "Reinforcement learning is always the smartest",
-                "Supervised learning is always the smartest",
-                "None of them is smarter than the others; each fits different jobs",
-                "Only unsupervised learning really works"
-              ],
-              "answer": 2
-            },
-            {
-              "id": "q09",
-              "text": "Can different learning programs work together?",
-              "options": [
-                "No, a program can only ever work alone",
-                "Yes, groups found by one program can be sent on to another program",
-                "Only if they are made by the same company",
-                "Only on Sundays"
-              ],
-              "answer": 1
-            },
-            {
-              "id": "q10",
-              "text": "What does an AI need in order to learn anything?",
-              "options": ["Data (lots of information or examples)", "Sunlight", "A keyboard with big keys", "A school uniform"],
-              "answer": 0
-            },
-            {
-              "id": "q11",
-              "text": "Which example of AI helping people is used in the video?",
-              "options": ["Helping doctors care for patients", "Building sandcastles", "Training dogs", "Painting houses"],
-              "answer": 0
-            },
-            {
-              "id": "q12",
-              "text": "Supervised learning is good for...",
-              "options": [
-                "a specific task, where people tell it when it is right or wrong",
-                "finding patterns nobody has asked for",
-                "playing music louder",
-                "making a computer run faster"
-              ],
-              "answer": 0
-            }
-          ]
-        },
         {
           "id": "ai-turing-test",
           "youtubeId": "3wLqsRLvV-c",
@@ -141,125 +23,480 @@
           "questions": [
             {
               "id": "q01",
-              "text": "Who came up with the Turing test?",
-              "options": ["Alan Turing", "Albert Einstein", "Isaac Newton", "Marie Curie"],
-              "answer": 0
+              "text": "What did Alan Turing ask instead of \"Can machines think?\"",
+              "options": ["Can a computer beat us at chess?", "Can a computer feel pain?", "Can a computer build a robot?", "Can a computer talk like a human?"],
+              "answer": 3
             },
             {
               "id": "q02",
-              "text": "How does the judge talk to the players in the Turing test?",
-              "options": [
-                "By text messages, without seeing who is answering",
-                "Face to face in the same room",
-                "On a video call",
-                "By listening to their voices"
-              ],
+              "text": "What was Alan Turing's job?",
+              "options": ["Computer scientist", "Aeroplane mechanic", "Film director", "Heart doctor"],
               "answer": 0
             },
             {
               "id": "q03",
-              "text": "When does a computer \"pass\" the Turing test?",
-              "options": [
-                "When it wins a game of chess",
-                "When the judge cannot reliably tell it apart from a human",
-                "When it does maths faster than a human",
-                "When it can draw a picture"
-              ],
-              "answer": 1
-            },
-            {
-              "id": "q04",
-              "text": "What was Turing's test meant to find out about a machine?",
-              "options": [
-                "Whether it can be called intelligent (whether it can think)",
-                "How heavy it is",
-                "How much electricity it uses",
-                "Whether it is waterproof"
-              ],
+              "text": "How does the judge talk with the hidden players in the test?",
+              "options": ["By text messages", "By telephone", "By a long video call", "Face to face"],
               "answer": 0
             },
             {
+              "id": "q04",
+              "text": "When does a computer pass the Turing test?",
+              "options": ["When it answers faster than any human", "When people cannot tell it from a human", "When it knows every fact in the world", "When it beats a human in a quiz show"],
+              "answer": 1
+            },
+            {
               "id": "q05",
-              "text": "What was ELIZA?",
-              "options": [
-                "An early computer program that chatted with people",
-                "A famous robot dog",
-                "The first mobile phone",
-                "A video game about space"
-              ],
+              "text": "What did Turing think computers would do by the year 2000?",
+              "options": ["Pass the test easily", "Stop working for good", "Clean every home", "Run out of memory"],
               "answer": 0
             },
             {
               "id": "q06",
-              "text": "What does the video say about ELIZA and the Turing test?",
-              "options": [
-                "It was never put through a real Turing test",
-                "It passed every Turing test easily",
-                "It invented the Turing test",
-                "It refused to take the test"
-              ],
-              "answer": 0
+              "text": "What did most of the programs that did well use?",
+              "options": ["The most powerful computers in the world", "Clever tricks to fool the judges", "Answers from people hiding nearby", "A very fast internet connection"],
+              "answer": 1
             },
             {
               "id": "q07",
-              "text": "Who did the chatbot Eugene Goostman pretend to be?",
-              "options": [
-                "A 13-year-old boy from Ukraine",
-                "A famous scientist",
-                "A robot from the future",
-                "A teacher from England"
-              ],
-              "answer": 0
+              "text": "What kind of person did the program ELIZA imitate?",
+              "options": ["A maths teacher", "A police officer", "A psychologist", "A pop singer"],
+              "answer": 2
             },
             {
               "id": "q08",
-              "text": "Why did pretending to be a young boy from another country help Eugene Goostman?",
-              "options": [
-                "The judges excused its strange answers and grammar mistakes",
-                "The judges were not allowed to ask it questions",
-                "It could type much faster",
-                "It knew all the answers to every question"
-              ],
-              "answer": 0
+              "text": "How did ELIZA keep a conversation going?",
+              "options": ["It told one joke after another", "It read the news out loud to them", "It asked them difficult maths questions", "It turned people's questions back on them"],
+              "answer": 3
             },
             {
               "id": "q09",
-              "text": "According to the video, what does it take to imitate a human conversation?",
-              "options": [
-                "More than just adding memory and computer power",
-                "Only a faster computer",
-                "Only a bigger screen",
-                "Only a louder speaker"
-              ],
+              "text": "Who did the program Eugene Goostman pretend to be?",
+              "options": ["A 13-year-old boy from Ukraine", "A famous scientist from Germany", "A 70-year-old grandmother from Spain", "A football player from Brazil"],
               "answer": 0
             },
             {
               "id": "q10",
-              "text": "What is the Turing test a test of?",
-              "options": ["Having a conversation", "Running fast", "Lifting heavy things", "Solving puzzles in the dark"],
+              "text": "Why did the judges forgive Eugene's strange answers?",
+              "options": ["They already knew he was a machine", "They thought he came from another country", "They felt sorry for his programmer", "They were not allowed to complain"],
+              "answer": 1
+            },
+            {
+              "id": "q11",
+              "text": "How does the program Cleverbot choose its replies?",
+              "options": ["A person sits and types them for it", "It picks words from a dictionary at random", "It studies huge numbers of real conversations", "It always gives the same ten answers"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "What gives Cleverbot away as a machine?",
+              "options": ["It answers much too slowly", "It only knows one language", "Its personality keeps changing", "It never asks a question"],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "ai-machine-learning",
+          "youtubeId": "OeU5m6vRyCk",
+          "title": "What is Machine Learning?",
+          "channel": "Code.org (CodeAI)",
+          "seconds": 172,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What is machine learning?",
+              "options": ["Computers finding patterns by themselves", "People learning how to repair machines", "Robots building other robots", "Writing every step of a program by hand"],
+              "answer": 0
+            },
+            {
+              "id": "q02",
+              "text": "How does normal programming work?",
+              "options": ["You let the computer guess until it is right", "You show the computer thousands of pictures", "You explain the task out loud to the computer", "You give the computer step-by-step instructions"],
+              "answer": 3
+            },
+            {
+              "id": "q03",
+              "text": "What counts as \"experience\" for a computer?",
+              "options": ["Lots of data", "Many years of use", "A strong battery", "Regular cleaning"],
+              "answer": 0
+            },
+            {
+              "id": "q04",
+              "text": "How does a computer learn, just like you do?",
+              "options": ["By trial and error and lots of practice", "By reading one very good book", "By copying the computer next to it", "By staying switched on all night"],
+              "answer": 0
+            },
+            {
+              "id": "q05",
+              "text": "Which two things does the computer learn to tell apart in the video?",
+              "options": ["A cat and a dog", "An apple and a banana", "A bus and a train", "A car and a bicycle"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "What kinds of data can machine learning use?",
+              "options": ["Only numbers in long lists", "Only text from books", "Images, video, sound and text", "Only photos of people"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What does the computer do with the patterns it finds?",
+              "options": ["It deletes them", "It prints them on paper", "It makes predictions", "It turns them into music"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "What decides what you see when you scroll through a news feed?",
+              "options": ["Newspaper sellers", "Your school", "Computers", "The post office"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "What can computers already do, according to the video?",
+              "options": ["Feel happy or sad", "Recognise your face", "Dream at night", "Taste food"],
+              "answer": 1
+            },
+            {
+              "id": "q10",
+              "text": "What does the video say about \"general AI\" that can do everything?",
+              "options": ["It is still decades away", "It was finished long ago", "It arrives next year", "It only works in cars"],
               "answer": 0
             },
             {
               "id": "q11",
-              "text": "What is a chatbot?",
-              "options": [
-                "A computer program that talks with people using text",
-                "A small robot that cleans the floor",
-                "A kind of cat",
-                "A broken computer"
-              ],
-              "answer": 0
+              "text": "What does the video think computers will soon do better than humans?",
+              "options": ["Make friends", "Detect diseases", "Tell funny stories", "Enjoy music"],
+              "answer": 1
             },
             {
               "id": "q12",
-              "text": "The video ends with a big question. If a machine talks just like a human, does that mean...",
-              "options": [
-                "it really understands and is aware, like us?",
-                "it needs to be charged more often?",
-                "it is made of metal?",
-                "it can fly?"
-              ],
+              "text": "What can machine learning help with, according to the video?",
+              "options": ["Some of the world's biggest problems", "Only computer games", "Only homework in maths", "Nothing outside of science labs"],
               "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "ai-training-data-bias",
+          "youtubeId": "x2mRoFNm22g",
+          "title": "Training Data and Bias",
+          "channel": "Code.org (CodeAI)",
+          "seconds": 160,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What does machine learning depend on?",
+              "options": ["Expensive robots", "Fast typing", "Training data", "Large screens"],
+              "answer": 2
+            },
+            {
+              "id": "q02",
+              "text": "How does a video streaming service know what to suggest to you?",
+              "options": ["It asks your friends what you like", "It looks at how old your computer is", "It suggests the same films to everybody", "It finds patterns in what you have watched"],
+              "answer": 3
+            },
+            {
+              "id": "q03",
+              "text": "Why do some websites ask you to find street signs in photos?",
+              "options": ["It tests how good your eyesight is", "It teaches you the traffic rules", "It shows you where the website is made", "It helps teach machines to see"],
+              "answer": 3
+            },
+            {
+              "id": "q04",
+              "text": "What could machines learn to do one day from pictures of street signs?",
+              "options": ["Drive", "Cook", "Swim", "Sing"],
+              "answer": 0
+            },
+            {
+              "id": "q05",
+              "text": "What do researchers use to teach a computer to recognise diseases?",
+              "options": ["Patients' diaries", "Hospital bills", "Recorded phone calls", "Medical images"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "How many images does the computer need for that?",
+              "options": ["Hundreds or thousands", "Just one good one", "About five", "Exactly twelve"],
+              "answer": 0
+            },
+            {
+              "id": "q07",
+              "text": "Who must help when a computer learns to recognise diseases?",
+              "options": ["A photographer with a good camera", "A pilot who has flown for years", "A doctor who knows what to look for", "A patient who is feeling better"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "A computer has only seen X-rays of men. What can go wrong?",
+              "options": ["It may miss diseases in women", "It may stop working in summer", "It may become much too slow", "It may only work on children"],
+              "answer": 0
+            },
+            {
+              "id": "q09",
+              "text": "What is a blind spot like that in the data called?",
+              "options": ["A virus", "A password", "A pixel", "Bias"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "How can people's own opinions get into the data?",
+              "options": ["Through the way they collect it", "Through old cables", "Through a slow internet connection", "Through a low battery"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "What is a good question to ask about training data?",
+              "options": ["Was it collected on a Monday?", "Is it stored on a new computer?", "Is there enough, and does it cover everyone?", "Did it cost a lot of money to print?"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "How do you get fair training data?",
+              "options": ["Gather examples from many sources", "Use only one source you like", "Collect as little as possible", "Let one person choose everything"],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "ai-computer-vision",
+          "youtubeId": "2hXG8v8p0KM",
+          "title": "How Computer Vision Works",
+          "channel": "Code.org (CodeAI)",
+          "seconds": 384,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What does the farm robot in the video look for?",
+              "options": ["Lost animals", "Weeds", "Hidden water", "Birds' nests"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "How does the farm robot get rid of them?",
+              "options": ["With a strong poison", "Without chemicals", "With a big bonfire", "With salt water"],
+              "answer": 1
+            },
+            {
+              "id": "q03",
+              "text": "What is a picture to a computer?",
+              "options": ["A set of numbers", "A short story", "A sound", "A real place"],
+              "answer": 0
+            },
+            {
+              "id": "q04",
+              "text": "Which two things are hard for a computer to tell apart?",
+              "options": ["A lion and a car", "A house and a shoe", "A chihuahua and a muffin", "A tree and a spoon"],
+              "answer": 2
+            },
+            {
+              "id": "q05",
+              "text": "Which two shapes does the video use as its main example?",
+              "options": ["A square and a triangle", "A star and a heart", "An X and an O", "A 1 and a 7"],
+              "answer": 2
+            },
+            {
+              "id": "q06",
+              "text": "Why does a simple rule for finding an X go wrong?",
+              "options": ["Computers cannot see black ink", "The rule is too long to save", "People draw an X in different ways", "An X has too many corners"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What is one tiny dot, a pixel, to a computer?",
+              "options": ["A letter", "A number", "A small photo", "A mistake"],
+              "answer": 1
+            },
+            {
+              "id": "q08",
+              "text": "How does the computer learn to recognise the shapes?",
+              "options": ["It looks up the answer in a finished list", "It asks a second computer for the answer", "It waits until somebody draws more neatly", "It guesses, hears the right answer and adjusts"],
+              "answer": 3
+            },
+            {
+              "id": "q09",
+              "text": "What does the computer examine each time it tries?",
+              "options": ["Each pixel and the pixels around it", "Only the pixel in the middle", "The name of the picture file", "The colour of the frame"],
+              "answer": 0
+            },
+            {
+              "id": "q10",
+              "text": "What do computers use for more complicated pictures?",
+              "options": ["A larger and brighter screen", "A neural network with several layers", "Two cameras next to each other", "A person who describes the picture"],
+              "answer": 1
+            },
+            {
+              "id": "q11",
+              "text": "What does the first layer of the network find?",
+              "options": ["Faces", "Names", "Edges", "Whole animals"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "Does the computer really understand what it sees?",
+              "options": ["No, it works with statistics", "Yes, exactly like a person", "Yes, but only in colour pictures", "Only if the picture is large enough"],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "ai-chatbots",
+          "youtubeId": "X-AWdfSFCHQ",
+          "title": "How Chatbots and Large Language Models Work",
+          "channel": "Code.org (CodeAI)",
+          "seconds": 420,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What are chatbots like ChatGPT built on?",
+              "options": ["Long lists of finished answers", "People typing very fast", "Old video games", "Large language models"],
+              "answer": 3
+            },
+            {
+              "id": "q02",
+              "text": "What are these models trained on?",
+              "options": ["One very long book", "Only school books", "Only text messages", "As much information as possible"],
+              "answer": 3
+            },
+            {
+              "id": "q03",
+              "text": "What can they make?",
+              "options": ["New text, such as poems and code", "Only exact copies of old books", "Only answers with yes or no", "Only lists of numbers"],
+              "answer": 0
+            },
+            {
+              "id": "q04",
+              "text": "How does a chatbot decide what to write next?",
+              "options": ["It asks a person for help", "It works out what is most likely", "It follows the alphabet", "It throws a dice every time"],
+              "answer": 1
+            },
+            {
+              "id": "q05",
+              "text": "Whose plays are used as an example in the video?",
+              "options": ["H.C. Andersen's", "Roald Dahl's", "Astrid Lindgren's", "Shakespeare's"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "What does the computer count in that example?",
+              "options": ["How many pages there are", "How many actors are on stage", "How often people clap", "Which letters follow each other"],
+              "answer": 3
+            },
+            {
+              "id": "q07",
+              "text": "What happens if the computer only looks at one letter at a time?",
+              "options": ["The text becomes a perfect play", "The text makes little sense", "The computer draws a picture", "The computer starts to talk"],
+              "answer": 1
+            },
+            {
+              "id": "q08",
+              "text": "What helps the computer write better text?",
+              "options": ["Using only capital letters", "Getting a faster keyboard", "Looking at longer pieces of text", "Writing much shorter words"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "What is a neural network loosely inspired by?",
+              "options": ["The brain", "A spider's web", "The roots of a tree", "The roads in a city"],
+              "answer": 0
+            },
+            {
+              "id": "q10",
+              "text": "What are \"tokens\" in a language model?",
+              "options": ["Whole words or parts of words", "Coins you pay the computer with", "Secret passwords for the chatbot", "Small pictures of each letter"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "Why do people have to help tune a chatbot?",
+              "options": ["So the computer does not get too hot", "So its answers become much longer", "So it uses less electricity", "So its answers are sensible and safe"],
+              "answer": 3
+            },
+            {
+              "id": "q12",
+              "text": "Are a chatbot's answers always right?",
+              "options": ["Yes, it knows everything", "No, it can often be wrong", "Yes, if you ask politely", "Yes, if the answer is long"],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "ai-translation",
+          "youtubeId": "X4BmV2t83SM",
+          "title": "How computers translate human language",
+          "channel": "TED-Ed (Ioannis Papachimonas)",
+          "seconds": 285,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "Which series has the \"universal translator\" that starts the video?",
+              "options": ["Star Trek", "Doctor Who", "The Simpsons", "Pokémon"],
+              "answer": 0
+            },
+            {
+              "id": "q02",
+              "text": "What does rule-based translation use?",
+              "options": ["Drawings of every word", "People who guess the meaning", "A dictionary and grammar rules", "Only the newest words"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "What are the children doing in the example sentence?",
+              "options": ["Eating muffins", "Riding bicycles", "Reading books", "Playing football"],
+              "answer": 0
+            },
+            {
+              "id": "q04",
+              "text": "What is \"syntax\" about?",
+              "options": ["How loud a word is", "How old a word is", "How a sentence is built", "How a word is pronounced"],
+              "answer": 2
+            },
+            {
+              "id": "q05",
+              "text": "What is \"semantics\" about?",
+              "options": ["Meaning", "Spelling", "Handwriting", "Speed"],
+              "answer": 0
+            },
+            {
+              "id": "q06",
+              "text": "Which language has a special ending for exactly two children?",
+              "options": ["English", "Spanish", "Slovene", "German"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What does the Russian language not have?",
+              "options": ["Words like \"the\"", "Words for colours", "Words for numbers", "An alphabet"],
+              "answer": 0
+            },
+            {
+              "id": "q08",
+              "text": "What does statistical translation learn from?",
+              "options": ["Texts that people have already translated", "Songs that are played on the radio", "Phone calls between two countries", "Drawings made by young children"],
+              "answer": 0
+            },
+            {
+              "id": "q09",
+              "text": "What makes a statistical translation better?",
+              "options": ["A larger computer screen", "A shorter dictionary", "A larger collection of texts", "A louder voice"],
+              "answer": 2
+            },
+            {
+              "id": "q10",
+              "text": "What is the hardest part for a translation machine?",
+              "options": ["Exceptions and changes in a language", "Words with more than ten letters", "Sentences with capital letters", "Words that sound nice"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "What is the Babel fish?",
+              "options": ["A boat for language teachers", "A dictionary with fish names", "A computer in the shape of a fish", "A small creature that translates"],
+              "answer": 3
+            },
+            {
+              "id": "q12",
+              "text": "According to the video, what is still better than any program?",
+              "options": ["Using two programs at once", "Learning the language yourself", "Speaking very slowly", "Pointing at everything"],
+              "answer": 1
             }
           ]
         }
@@ -269,102 +506,87 @@
       "id": "space",
       "title": { "en": "Space and Planets", "da": "Rummet og planeter" },
       "blurb": { "en": "Our Sun, the planets and what is out there", "da": "Solen, planeterne og hvad der er derude" },
-      "icon": "🪐",
-      "color": "#1C7ED6",
+      "icon": "space",
+      "color": "#6000E0",
       "videos": [
         {
           "id": "space-solar-system-101",
           "youtubeId": "libKVRa01L8",
           "title": "Solar System 101",
           "channel": "National Geographic",
-          "seconds": 240,
+          "seconds": 250,
           "questions": [
             {
               "id": "q01",
-              "text": "About how old is our solar system?",
-              "options": ["About 4.5 billion years", "About 2,000 years", "About 1 million years", "About 100 years"],
+              "text": "About how old is the solar system?",
+              "options": ["4.5 billion years", "4.5 million years", "45,000 years", "4,500 years"],
               "answer": 0
             },
             {
               "id": "q02",
-              "text": "How did our solar system form?",
-              "options": [
-                "A cloud of gas and dust collapsed",
-                "Two planets crashed and made the Sun",
-                "It was always there exactly like today",
-                "A comet broke into pieces"
-              ],
+              "text": "What did the solar system begin as?",
+              "options": ["A cloud of gas and dust", "Two stars that crashed", "One enormous comet", "A planet that exploded"],
               "answer": 0
             },
             {
               "id": "q03",
-              "text": "How many planets are in our solar system?",
-              "options": ["Seven", "Eight", "Nine", "Twelve"],
-              "answer": 1
+              "text": "How many planets go around the Sun?",
+              "options": ["Seven", "Nine", "Ten", "Eight"],
+              "answer": 3
             },
             {
               "id": "q04",
-              "text": "What is at the centre of our solar system?",
-              "options": ["The Sun", "The Earth", "The Moon", "Jupiter"],
+              "text": "What are Mercury, Venus, Earth and Mars like?",
+              "options": ["Small and rocky", "Large and made of gas", "Covered in rings", "Made of solid ice"],
               "answer": 0
             },
             {
               "id": "q05",
-              "text": "What are the four planets closest to the Sun mostly made of?",
-              "options": ["Rock", "Gas", "Ice cream", "Water only"],
-              "answer": 0
+              "text": "Which planet is the smallest and closest to the Sun?",
+              "options": ["Mars", "Venus", "Mercury", "Earth"],
+              "answer": 2
             },
             {
               "id": "q06",
-              "text": "Which is the largest planet in our solar system?",
-              "options": ["Jupiter", "Earth", "Mars", "Mercury"],
-              "answer": 0
+              "text": "Which planet is the hottest?",
+              "options": ["Mercury", "Venus", "Mars", "Jupiter"],
+              "answer": 1
             },
             {
               "id": "q07",
-              "text": "Which planets are the four inner, rocky planets?",
-              "options": [
-                "Mercury, Venus, Earth and Mars",
-                "Jupiter, Saturn, Uranus and Neptune",
-                "Earth, Jupiter, Pluto and the Moon",
-                "Mars, Saturn, Neptune and Venus"
-              ],
-              "answer": 0
+              "text": "What makes Earth special?",
+              "options": ["It is the largest of all the planets", "It is the only place we know has life", "It has more moons than any other planet", "It is the planet closest to the Sun"],
+              "answer": 1
             },
             {
               "id": "q08",
-              "text": "What is the asteroid belt?",
-              "options": [
-                "A ring of rocky leftovers between the rocky planets and the giant planets",
-                "A belt that astronauts wear",
-                "A ring of ice around the Earth",
-                "The Sun's outer layer"
-              ],
-              "answer": 0
+              "text": "Which planet is the largest?",
+              "options": ["Saturn", "Neptune", "Uranus", "Jupiter"],
+              "answer": 3
             },
             {
               "id": "q09",
-              "text": "What is the largest known object in the asteroid belt?",
-              "options": ["Ceres, a dwarf planet", "The Moon", "Saturn", "Halley's Comet"],
-              "answer": 0
+              "text": "About how thick are Saturn's wide rings?",
+              "options": ["One metre", "A thousand kilometres", "One kilometre", "As thick as Earth"],
+              "answer": 2
             },
             {
               "id": "q10",
-              "text": "What is the icy ring far beyond the giant planets, where Pluto is, called?",
-              "options": ["The Kuiper Belt", "The Milky Way", "The Equator", "The Ozone Layer"],
-              "answer": 0
+              "text": "What is unusual about Uranus?",
+              "options": ["It never moves", "It is shaped like an egg", "It rotates on its side", "It is hotter than Venus"],
+              "answer": 2
             },
             {
               "id": "q11",
-              "text": "What kind of object is Pluto called today?",
-              "options": ["A dwarf planet", "A star", "A moon of Earth", "A comet"],
+              "text": "What is the largest object in the asteroid belt?",
+              "options": ["Ceres", "Pluto", "Titan", "Apophis"],
               "answer": 0
             },
             {
               "id": "q12",
-              "text": "What is the huge shell of icy objects even farther out than the Kuiper Belt called?",
-              "options": ["The Oort Cloud", "The Rain Cloud", "The Asteroid Belt", "The Red Spot"],
-              "answer": 0
+              "text": "What do we find far out in the icy Kuiper Belt?",
+              "options": ["Gas giants such as Jupiter", "Earth's Moon", "Dwarf planets such as Pluto", "Other suns"],
+              "answer": 2
             }
           ]
         },
@@ -377,110 +599,480 @@
           "questions": [
             {
               "id": "q01",
-              "text": "What is this video mainly about?",
-              "options": [
-                "Whether things in space (asteroids, the Sun, black holes) are dangerous for Earth",
-                "How to build a rocket at home",
-                "Why the sky is blue",
-                "How astronauts eat in space"
-              ],
+              "text": "Which three possible dangers does the video look at?",
+              "options": ["Asteroids, the Sun and a black hole", "Aliens, comets and the Moon", "Rockets, satellites and stars", "Mars, Venus and Pluto"],
               "answer": 0
             },
             {
               "id": "q02",
-              "text": "How do astronomers keep an eye on dangerous asteroids?",
-              "options": [
-                "They watch them and use computer models to predict their path",
-                "They ask aeroplane pilots to look out for them",
-                "They can't, asteroids are invisible",
-                "They wait until the asteroid lands"
-              ],
-              "answer": 0
+              "text": "What do scientists think asteroids may have done long ago?",
+              "options": ["Made the oceans salty", "Killed off most of the dinosaurs", "Pushed Earth away from the Sun", "Filled the lakes with water"],
+              "answer": 1
             },
             {
               "id": "q03",
-              "text": "What is an asteroid?",
-              "options": ["A rock flying through space", "A small star", "A cloud of gas on Earth", "A kind of planet with rings"],
+              "text": "How do astronomers predict where an asteroid is going?",
+              "options": ["With complex computer models", "With maps of the oceans", "By listening to its sound", "By measuring its shadow"],
               "answer": 0
             },
             {
               "id": "q04",
-              "text": "According to the video, can astronomers see some asteroids coming?",
-              "options": [
-                "Yes, they can track them and predict where they are going",
-                "No, never",
-                "Only during a full moon",
-                "Only with their eyes, without telescopes"
-              ],
-              "answer": 0
+              "text": "Which asteroid did people once fear would hit Earth in 2036?",
+              "options": ["Ceres", "Apophis", "Vesta", "Titan"],
+              "answer": 1
             },
             {
               "id": "q05",
-              "text": "Is the Sun going to run out of fuel soon?",
-              "options": [
-                "No, it has enough fuel for billions of years",
-                "Yes, in about 10 years",
-                "Yes, next summer",
-                "It has already run out"
-              ],
-              "answer": 0
+              "text": "How big is the chance that this asteroid hits us in 2036?",
+              "options": ["About fifty-fifty", "Extremely small", "Almost certain", "Larger every year"],
+              "answer": 1
             },
             {
               "id": "q06",
-              "text": "What protects us from most of the Sun's dangerous radiation?",
-              "options": ["Earth's magnetic field", "The Moon", "Clouds made of rock", "The asteroid belt"],
+              "text": "How much longer does the Sun have enough gas for?",
+              "options": ["Billions of years", "About a million years", "About a thousand years", "About a hundred years"],
               "answer": 0
             },
             {
               "id": "q07",
-              "text": "Where is the supermassive black hole of our galaxy?",
-              "options": [
-                "At the centre of the Milky Way",
-                "Next to the Moon",
-                "Inside the Sun",
-                "Between Earth and Mars"
-              ],
-              "answer": 0
+              "text": "What does the Sun sometimes shoot towards Earth?",
+              "options": ["Rocks", "Ice", "Flares", "Comets"],
+              "answer": 2
             },
             {
               "id": "q08",
-              "text": "Why don't we need to worry about that black hole?",
-              "options": [
-                "It is very, very far away from us",
-                "It is turned off",
-                "It is smaller than a football",
-                "It only comes out at night"
-              ],
-              "answer": 0
+              "text": "What blocks most of the Sun's dangerous radiation?",
+              "options": ["The Moon", "The clouds", "The oceans", "Earth's magnetic field"],
+              "answer": 3
             },
             {
               "id": "q09",
-              "text": "What is the name of our galaxy?",
-              "options": ["The Milky Way", "Andromeda", "The Kuiper Belt", "The Big Dipper"],
-              "answer": 0
+              "text": "What beautiful sight does some of the radiation create?",
+              "options": ["Rainbows", "Shooting stars", "Sunsets", "The northern lights"],
+              "answer": 3
             },
             {
               "id": "q10",
-              "text": "What is the Sun?",
-              "options": ["A star", "A planet", "A moon", "A comet"],
+              "text": "What can a very large flare disturb?",
+              "options": ["Rivers and lakes", "Trees and flowers", "Wind and rain", "Satellites and electronics"],
+              "answer": 3
+            },
+            {
+              "id": "q11",
+              "text": "How far away is the nearest supermassive black hole?",
+              "options": ["About 26 light years", "About as far as the Sun", "About 26,000 light years", "About as far as Pluto"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "What does the speaker think in the end?",
+              "options": ["Space will probably not kill us", "We should all move to Mars", "A big asteroid will hit us soon", "The black hole is coming closer"],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "space-sun-101",
+          "youtubeId": "2HoTK_Gqi2Q",
+          "title": "Sun 101",
+          "channel": "National Geographic",
+          "seconds": 300,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What is the Sun mostly made of?",
+              "options": ["Hydrogen", "Iron", "Oxygen", "Carbon"],
+              "answer": 0
+            },
+            {
+              "id": "q02",
+              "text": "About how wide is the Sun?",
+              "options": ["About 10 Earths", "About 2 Earths", "More than 100 Earths", "As wide as Jupiter"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "How much of all the mass in the solar system is in the Sun?",
+              "options": ["About 75%", "About 50%", "About 99.8%", "About 10%"],
+              "answer": 2
+            },
+            {
+              "id": "q04",
+              "text": "How many layers does the Sun have?",
+              "options": ["Six", "Two", "Three", "Twelve"],
+              "answer": 0
+            },
+            {
+              "id": "q05",
+              "text": "What is the centre of the Sun called?",
+              "options": ["The corona", "The crust", "The core", "The mantle"],
+              "answer": 2
+            },
+            {
+              "id": "q06",
+              "text": "What happens in the centre of the Sun?",
+              "options": ["Rock melts into lava", "Water turns into steam", "Hydrogen turns into helium", "Iron turns into oxygen"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What holds the planets in their orbits?",
+              "options": ["The Moon's pull", "The solar wind", "The Sun's gravity", "The asteroid belt"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "What would happen to the planets without that force?",
+              "options": ["They would all crash into Earth", "They would stop and stand still", "They would drift off into deep space", "They would melt one by one"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "What are the dark areas on the Sun's surface called?",
+              "options": ["Craters", "Sunspots", "Black holes", "Volcanoes"],
+              "answer": 1
+            },
+            {
+              "id": "q10",
+              "text": "What does the Sun's magnetic field protect the planets from?",
+              "options": ["Cosmic radiation", "Asteroids", "Comets", "Cold weather"],
               "answer": 0
             },
             {
               "id": "q11",
-              "text": "What does the speaker conclude at the end?",
-              "options": [
-                "The odds are good that space will not harm us",
-                "Space will destroy Earth next year",
-                "We should all move to Mars right now",
-                "Asteroids are not real"
-              ],
+              "text": "What will the Sun do first when its fuel runs out?",
+              "options": ["Turn into a gas planet like Jupiter", "Grow and swallow the nearest planets", "Go dark from one day to the next", "Split into two smaller stars"],
+              "answer": 1
+            },
+            {
+              "id": "q12",
+              "text": "What will the Sun be at the very end?",
+              "options": ["A black hole", "A gas giant", "A comet", "A white dwarf"],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "id": "space-moon-101",
+          "youtubeId": "6AviDjR9mmo",
+          "title": "Moon 101",
+          "channel": "National Geographic",
+          "seconds": 160,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "When did the Moon form?",
+              "options": ["About 65 million years ago", "About 4.5 billion years ago", "About 1 million years ago", "About 10,000 years ago"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "According to one theory, how did the Moon begin?",
+              "options": ["A piece broke off the Sun", "Another planet crashed into Earth", "A comet froze next to Earth", "It flew here from Mars"],
+              "answer": 1
+            },
+            {
+              "id": "q03",
+              "text": "What gathered together and became the Moon?",
+              "options": ["Ice from Saturn's rings", "Clouds from Earth's sky", "Dust from the Sun", "Debris going around Earth"],
+              "answer": 3
+            },
+            {
+              "id": "q04",
+              "text": "What made the Moon's many craters?",
+              "options": ["Rivers that dried out", "Space rocks hitting it", "Very strong winds", "Astronauts' drills"],
+              "answer": 1
+            },
+            {
+              "id": "q05",
+              "text": "What covered the Moon's surface long ago?",
+              "options": ["A thick layer of ice", "Deep salt water", "Tall forests", "An ocean of magma"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "What covers the Moon's surface today?",
+              "options": ["Snow and ice", "Sand and salt water", "Dust and rocks", "Grass and moss"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "The Moon is just a little narrower than which country?",
+              "options": ["Denmark", "Italy", "China", "Japan"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "About how far away is the Moon?",
+              "options": ["3 Earths", "300 Earths", "30 Earths", "3,000 Earths"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "Why do we always see the same side of the Moon?",
+              "options": ["It does not turn around itself at all", "It turns at the same rate as it circles us", "The other side is always completely dark", "Earth stands still while the Moon moves"],
+              "answer": 1
+            },
+            {
+              "id": "q10",
+              "text": "What do we call the eight shapes the Moon seems to have?",
+              "options": ["Seasons", "Phases", "Eclipses", "Tides"],
+              "answer": 1
+            },
+            {
+              "id": "q11",
+              "text": "What did early people use the Moon's changing shape to make?",
+              "options": ["Calendars", "Maps", "Alphabets", "Coins"],
               "answer": 0
             },
             {
               "id": "q12",
-              "text": "Which of these does the video talk about as a possible danger from space?",
-              "options": ["A big asteroid hitting Earth", "Aliens stealing our water", "The Moon falling down", "Stars exploding in our garden"],
+              "text": "Which mission first put humans on the Moon?",
+              "options": ["Apollo 13", "Voyager 1", "Apollo 11", "Sputnik 1"],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "space-mars-101",
+          "youtubeId": "D8pnmwOXhoY",
+          "title": "Mars 101",
+          "channel": "National Geographic",
+          "seconds": 220,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "Which number is Mars, counted from the Sun?",
+              "options": ["Second", "Fourth", "Third", "Sixth"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "How big is Mars compared with Earth?",
+              "options": ["A little larger", "Much smaller", "Much larger", "Exactly the same"],
+              "answer": 1
+            },
+            {
+              "id": "q03",
+              "text": "Why does Mars look red?",
+              "options": ["The ground is burning hot", "Red plants grow everywhere", "It is covered in fresh lava", "Iron in the ground has rusted"],
+              "answer": 3
+            },
+            {
+              "id": "q04",
+              "text": "Mars is named after the Roman god of what?",
+              "options": ["The sea", "War", "Love", "The harvest"],
+              "answer": 1
+            },
+            {
+              "id": "q05",
+              "text": "Why did the Romans choose that name?",
+              "options": ["The shape looked like a shield", "They first saw it during a battle", "The colour made them think of blood", "It made a loud noise in the sky"],
+              "answer": 2
+            },
+            {
+              "id": "q06",
+              "text": "What is Mars like today?",
+              "options": ["Hot and wet", "Dry and cold", "Warm and windy", "Cold and full of oceans"],
+              "answer": 1
+            },
+            {
+              "id": "q07",
+              "text": "What was Mars like billions of years ago?",
+              "options": ["Larger than Jupiter", "Warmer, and with water", "A small, bright star", "A part of Earth"],
+              "answer": 1
+            },
+            {
+              "id": "q08",
+              "text": "What is Olympus Mons?",
+              "options": ["The solar system's largest volcano", "The solar system's deepest valley", "The longest river on Mars", "The first robot on Mars"],
               "answer": 0
+            },
+            {
+              "id": "q09",
+              "text": "How tall is Olympus Mons?",
+              "options": ["Half of Mount Everest", "The same as Mount Everest", "A hundred times Mount Everest", "Three times Mount Everest"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "What shows that there was once flowing water on Mars?",
+              "options": ["Shells and fish bones", "Old wooden boats", "Lake beds and river valleys", "Rain seen through telescopes"],
+              "answer": 2
+            },
+            {
+              "id": "q11",
+              "text": "Where is most of the water on Mars now?",
+              "options": ["In large, warm lakes", "In thick, dark clouds", "In long rivers", "Frozen at the poles"],
+              "answer": 3
+            },
+            {
+              "id": "q12",
+              "text": "Since when have we sent missions to Mars?",
+              "options": ["The 1960s", "The 1860s", "The 1920s", "The 2010s"],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "space-saturn-101",
+          "youtubeId": "epZdZaEQhS0",
+          "title": "Saturn 101",
+          "channel": "National Geographic",
+          "seconds": 246,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "How big is Saturn among the eight planets?",
+              "options": ["The largest", "The fifth largest", "The second largest", "The smallest"],
+              "answer": 2
+            },
+            {
+              "id": "q02",
+              "text": "About how many Earths wide is Saturn?",
+              "options": ["10", "2", "100", "1,000"],
+              "answer": 0
+            },
+            {
+              "id": "q03",
+              "text": "What is Saturn mostly made of?",
+              "options": ["Hydrogen and helium", "Rock and iron", "Water and sand", "Oxygen and carbon"],
+              "answer": 0
+            },
+            {
+              "id": "q04",
+              "text": "What would Saturn do on an enormous ocean?",
+              "options": ["Sink", "Melt", "Explode", "Float"],
+              "answer": 3
+            },
+            {
+              "id": "q05",
+              "text": "What shape is the huge storm at Saturn's north pole?",
+              "options": ["A hexagon with six sides", "A triangle with three sides", "A star with five points", "A perfect square"],
+              "answer": 0
+            },
+            {
+              "id": "q06",
+              "text": "What are Saturn's rings made of?",
+              "options": ["Gas and fire", "Clouds and rain", "Liquid metal", "Ice and rock"],
+              "answer": 3
+            },
+            {
+              "id": "q07",
+              "text": "How big are the pieces in the rings?",
+              "options": ["All as big as our Moon", "All as small as sand", "From dust to mountains", "All the size of a football"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "How many groups are the rings divided into?",
+              "options": ["Seven", "Two", "Twenty", "One hundred"],
+              "answer": 0
+            },
+            {
+              "id": "q09",
+              "text": "What do Saturn's \"shepherding moons\" do?",
+              "options": ["Keep the rings in shape", "Light up the rings", "Pull the rings apart", "Protect Saturn from the Sun"],
+              "answer": 0
+            },
+            {
+              "id": "q10",
+              "text": "What is Saturn's largest moon called?",
+              "options": ["Titan", "Enceladus", "Europa", "Phobos"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "What is special about Saturn's largest moon?",
+              "options": ["It has its own rings around it", "It is hotter than the planet Venus", "It has clouds and a thick atmosphere", "It is the only moon with craters"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "What is hidden under the ground on Titan and Enceladus?",
+              "options": ["Oceans", "Forests", "Coal", "Empty caves"],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "space-seasons",
+          "youtubeId": "DD_8Jm5pTLk",
+          "title": "Reasons for the seasons",
+          "channel": "TED-Ed (Rebecca Kaplan)",
+          "seconds": 321,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "Why do we have summer and winter?",
+              "options": ["The Sun gets hotter and colder", "The Moon blocks the sunlight", "Earth's axis is tilted", "Earth stops turning in winter"],
+              "answer": 2
+            },
+            {
+              "id": "q02",
+              "text": "In which month is Earth closer to the Sun?",
+              "options": ["July", "They are the same", "January", "It is never closer"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "What shape is Earth's path around the Sun?",
+              "options": ["A long, thin oval", "Almost a perfect circle", "A figure eight", "A spiral"],
+              "answer": 1
+            },
+            {
+              "id": "q04",
+              "text": "What do many pictures in books get wrong?",
+              "options": ["They draw the Sun much too large", "They forget to draw the Moon", "They show Earth turning the wrong way", "They make Earth's path look too stretched"],
+              "answer": 3
+            },
+            {
+              "id": "q05",
+              "text": "How much is Earth's axis tilted?",
+              "options": ["5 degrees", "23.5 degrees", "45 degrees", "90 degrees"],
+              "answer": 1
+            },
+            {
+              "id": "q06",
+              "text": "It is winter in Connecticut, USA. What is it in New Zealand?",
+              "options": ["Summer", "Winter", "Spring", "Autumn"],
+              "answer": 0
+            },
+            {
+              "id": "q07",
+              "text": "Which way does the northern half of Earth lean in its summer?",
+              "options": ["Towards the Sun", "Away from the Sun", "Towards the Moon", "It does not lean"],
+              "answer": 0
+            },
+            {
+              "id": "q08",
+              "text": "What else does the tilt change during the year?",
+              "options": ["The length of a whole day and night", "The number of daylight hours", "The size of the Moon", "The distance to Mars"],
+              "answer": 1
+            },
+            {
+              "id": "q09",
+              "text": "Where is the summer Sun at noon, compared with winter?",
+              "options": ["Lower in the sky", "In exactly the same place", "Below the horizon", "Higher in the sky"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "What happens when sunlight hits the ground at an angle?",
+              "options": ["It becomes stronger and hotter", "It bounces back to the Moon", "It turns into wind", "It spreads out and warms less"],
+              "answer": 3
+            },
+            {
+              "id": "q11",
+              "text": "How long is it light at the North Pole around midsummer?",
+              "options": ["12 hours a day", "6 hours a day", "It is always dark", "24 hours a day"],
+              "answer": 3
+            },
+            {
+              "id": "q12",
+              "text": "Why is the North Pole still cold in summer?",
+              "options": ["It gets no sunlight in the summer", "The sunlight there is very spread out", "It is much further from the Sun", "The Moon is always in the way"],
+              "answer": 1
             }
           ]
         }
@@ -489,108 +1081,88 @@
     {
       "id": "body",
       "title": { "en": "The Human Body", "da": "Kroppen og sundhed" },
-      "blurb": { "en": "How your heart and lungs keep you going", "da": "Hvordan hjertet og lungerne holder dig i gang" },
-      "icon": "🫀",
-      "color": "#E03131",
+      "blurb": { "en": "From your heartbeat to your lunch", "da": "Fra hjerteslag til madpakke" },
+      "icon": "body",
+      "color": "#4000C0",
       "videos": [
         {
           "id": "body-lungs",
           "youtubeId": "8NUxvJS-_0k",
           "title": "How do lungs work?",
           "channel": "TED-Ed (Emma Bryce)",
-          "seconds": 220,
+          "seconds": 202,
           "questions": [
             {
               "id": "q01",
-              "text": "Why do we breathe?",
-              "options": [
-                "To bring oxygen to our cells and get rid of carbon dioxide",
-                "To make our hair grow",
-                "To keep our bones hard",
-                "To help us see in the dark"
-              ],
-              "answer": 0
+              "text": "Which waste gas does breathing clear out of the body?",
+              "options": ["Oxygen", "Helium", "Hydrogen", "Carbon dioxide"],
+              "answer": 3
             },
             {
               "id": "q02",
-              "text": "Which gas do our cells make as waste that we breathe out?",
-              "options": ["Carbon dioxide", "Oxygen", "Helium", "Steam from a kettle"],
+              "text": "What keeps you breathing without thinking about it?",
+              "options": ["The brain", "The stomach", "The ribs", "The skin"],
               "answer": 0
             },
             {
               "id": "q03",
-              "text": "Which big muscle under the lungs flattens to make room when you breathe in?",
-              "options": ["The diaphragm", "The biceps", "The heart", "The tongue"],
-              "answer": 0
+              "text": "What does the diaphragm do when you breathe in?",
+              "options": ["It rolls up like a ball", "It fills with air", "It stops moving", "It flattens"],
+              "answer": 3
             },
             {
               "id": "q04",
-              "text": "Where are the intercostal muscles that help you breathe?",
-              "options": ["Between your ribs", "In your feet", "In your eyes", "In your fingers"],
-              "answer": 0
+              "text": "Where are the intercostal muscles?",
+              "options": ["In the neck", "Between the ribs", "Around the stomach", "In the legs"],
+              "answer": 1
             },
             {
               "id": "q05",
-              "text": "What is the windpipe, the tube that takes air down to the lungs, called?",
-              "options": ["The trachea", "The stomach", "The spine", "The vein"],
+              "text": "Which of these airways is the largest?",
+              "options": ["The trachea", "The bronchioles", "The alveoli", "The capillaries"],
               "answer": 0
             },
             {
               "id": "q06",
-              "text": "What are the inside of the lungs like?",
-              "options": [
-                "Spongy, full of tiny tubes and air sacs",
-                "Empty, like a balloon",
-                "Hard, like a bone",
-                "Full of water"
-              ],
+              "text": "What are the lungs like inside?",
+              "options": ["Spongy", "Hollow like a balloon", "Hard like bone", "Full of water"],
               "answer": 0
             },
             {
               "id": "q07",
-              "text": "What are the tiny air sacs at the ends of the smallest tubes called?",
-              "options": ["Alveoli", "Ribs", "Muscles", "Nostrils"],
-              "answer": 0
+              "text": "What are the tiny air sacs in the lungs called?",
+              "options": ["Bronchi", "Villi", "Ventricles", "Alveoli"],
+              "answer": 3
             },
             {
               "id": "q08",
-              "text": "What are the tiny air sacs wrapped in?",
-              "options": ["Tiny blood vessels", "Hair", "Bones", "Paper"],
-              "answer": 0
+              "text": "Where does the oxygen go from the air sacs?",
+              "options": ["Into the stomach", "Into the bones", "Into the blood", "Back up the throat"],
+              "answer": 2
             },
             {
               "id": "q09",
-              "text": "In the air sacs, where does the oxygen go?",
-              "options": ["Into the blood", "Into the stomach", "Back out of the nose straight away", "Into the bones"],
-              "answer": 0
+              "text": "What grabs the oxygen in the blood?",
+              "options": ["Saliva", "Haemoglobin", "Calcium", "Vitamin D"],
+              "answer": 1
             },
             {
               "id": "q10",
-              "text": "What in the blood grabs the oxygen and carries it around the body?",
-              "options": ["Hemoglobin", "Sugar", "Salt", "Vitamin C"],
-              "answer": 0
+              "text": "The gases move by diffusion. What does that mean?",
+              "options": ["They are pushed along by small muscles", "They are pumped around by the heart", "They move to where there is less of them", "They sink because they are heavy"],
+              "answer": 2
             },
             {
               "id": "q11",
-              "text": "Why is it good that the lungs have so many tiny air sacs?",
-              "options": [
-                "They make a huge surface, so lots of oxygen can get into the blood at once",
-                "They make the lungs look nicer",
-                "They make us taller",
-                "They keep the lungs cold"
-              ],
-              "answer": 0
+              "text": "How many times a minute do your lungs breathe in and out?",
+              "options": ["2 to 3 times", "15 to 25 times", "60 to 80 times", "200 to 250 times"],
+              "answer": 1
             },
             {
               "id": "q12",
-              "text": "Why don't you have to remember to breathe?",
-              "options": [
-                "Your brain controls breathing automatically",
-                "Your heart reminds you",
-                "You only breathe when you think about it",
-                "Your lungs have their own clock that someone set"
-              ],
-              "answer": 0
+              "text": "About how much air do you breathe in a day?",
+              "options": ["10 litres", "100 litres", "10,000 litres", "1 million litres"],
+              "answer": 2
             }
           ]
         },
@@ -599,88 +1171,483 @@
           "youtubeId": "ruM4Xxhx32U",
           "title": "How the heart actually pumps blood",
           "channel": "TED-Ed (Edmond Hui)",
-          "seconds": 260,
+          "seconds": 267,
           "questions": [
             {
               "id": "q01",
-              "text": "What is the heart's main job?",
-              "options": ["To pump blood around the body", "To help us digest food", "To help us think", "To make our bones grow"],
-              "answer": 0
+              "text": "What did people not know for most of history?",
+              "options": ["Where in the body the heart was", "That animals also had a heart", "That the heart moved", "What the heart was for"],
+              "answer": 3
             },
             {
               "id": "q02",
-              "text": "What does the video say about scientists long ago?",
-              "options": [
-                "For a long time they were not sure why the heart beats or what it is for",
-                "They always knew exactly how the heart works",
-                "They thought the heart was a kind of lung",
-                "They never studied the heart at all"
-              ],
+              "text": "Which famous artist gave up trying to understand the heart?",
+              "options": ["Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh", "Rembrandt"],
               "answer": 0
             },
             {
               "id": "q03",
-              "text": "What is the heart mostly made of?",
-              "options": ["Muscle", "Bone", "Fat", "Plastic"],
-              "answer": 0
+              "text": "Why is it hard to watch the heart's valves at work?",
+              "options": ["They only move at night", "They are much too slow", "They have no shape", "You cannot see through blood"],
+              "answer": 3
             },
             {
               "id": "q04",
-              "text": "The video says mammals have a circulation shaped like a...",
-              "options": ["Figure eight", "Straight line", "Triangle", "Square"],
-              "answer": 0
+              "text": "What shape does the blood's path through a mammal make?",
+              "options": ["A straight line", "A triangle", "A figure eight", "A square"],
+              "answer": 2
             },
             {
               "id": "q05",
-              "text": "Where does the right side of the heart pump blood to?",
-              "options": ["To the lungs", "To the feet only", "To the stomach", "Nowhere, it keeps it"],
+              "text": "Where does the first pump in the heart send the blood?",
+              "options": ["To the lungs", "To the feet", "To the brain", "To the stomach"],
               "answer": 0
             },
             {
               "id": "q06",
-              "text": "What does the blood pick up in the lungs?",
-              "options": ["Oxygen", "Food", "Water from the air", "Salt"],
-              "answer": 0
+              "text": "Where does the blood go right after the lungs?",
+              "options": ["Down to the legs", "Out through the skin", "Into the stomach", "Back to the heart"],
+              "answer": 3
             },
             {
               "id": "q07",
-              "text": "Where does the left side of the heart pump blood to?",
-              "options": ["Out to the whole body", "Only to the lungs", "Only to the brain", "Back to the right side"],
-              "answer": 0
+              "text": "Which animal's heart could you use for the experiment?",
+              "options": ["A mouse's or a rat's", "A whale's or a shark's", "A sheep's or a pig's", "A chicken's or a duck's"],
+              "answer": 2
             },
             {
               "id": "q08",
-              "text": "What are the heart's chambers that receive the blood coming in from the veins called?",
-              "options": ["The atria", "The ventricles", "The valves", "The arteries"],
-              "answer": 0
+              "text": "What is poured into the heart in the experiment?",
+              "options": ["Milk", "Oil", "Juice", "Water"],
+              "answer": 3
             },
             {
               "id": "q09",
-              "text": "What are the strong chambers that pump blood out of the heart called?",
-              "options": ["The ventricles", "The atria", "The alveoli", "The ribs"],
-              "answer": 0
+              "text": "Which large artery carries blood from the heart to the body?",
+              "options": ["The pulmonary artery", "The trachea", "The aorta", "The ureter"],
+              "answer": 2
             },
             {
               "id": "q10",
-              "text": "What do the heart's valves do?",
-              "options": [
-                "Stop the blood from flowing backwards",
-                "Make the blood red",
-                "Clean the blood",
-                "Make the heart beat faster"
-              ],
+              "text": "What do the heart's valves open and close like?",
+              "options": ["Parachutes", "Scissors", "Drawers", "Books"],
               "answer": 0
             },
             {
               "id": "q11",
-              "text": "How many chambers does a human heart have?",
-              "options": ["Four", "Two", "One", "Six"],
+              "text": "How much do the valves leak when the heart squeezes?",
+              "options": ["Not at all", "About half", "Almost everything", "Only a little at night"],
               "answer": 0
             },
             {
               "id": "q12",
-              "text": "What are the blood vessels that bring blood back into the heart called?",
-              "options": ["Veins", "Nerves", "Muscles", "Tendons"],
+              "text": "How many times does a heart beat in a lifetime?",
+              "options": ["About 2 million", "About 200,000", "More than 2 billion", "About 20,000"],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "body-digestion",
+          "youtubeId": "Og5xAdC8EUI",
+          "title": "How your digestive system works",
+          "channel": "TED-Ed (Emma Bryce)",
+          "seconds": 300,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "How many organs make up the digestive system?",
+              "options": ["Two", "Five", "Fifty", "Ten"],
+              "answer": 3
+            },
+            {
+              "id": "q02",
+              "text": "About how long is the whole digestive system?",
+              "options": ["Half a metre", "Two metres", "Nine metres", "Fifty metres"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "When does digestion start?",
+              "options": ["When the food reaches your stomach", "One hour after you have eaten", "Before the food touches your tongue", "When you go to sleep"],
+              "answer": 2
+            },
+            {
+              "id": "q04",
+              "text": "Which liquid gets ready in your mouth before you eat?",
+              "options": ["Saliva", "Bile", "Blood", "Stomach acid"],
+              "answer": 0
+            },
+            {
+              "id": "q05",
+              "text": "What is the moist lump of chewed food called?",
+              "options": ["A villus", "An enzyme", "A bronchus", "A bolus"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "What do the enzymes in saliva break down?",
+              "options": ["Fat", "Salt", "Starch", "Water"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "How does the food get down to the stomach?",
+              "options": ["The lungs suck it down", "It just falls down", "Muscles push it along", "The tongue pushes it all the way"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "What does the stomach do with the food?",
+              "options": ["Turns it into blood", "Dries it out", "Churns it with acid", "Freezes it"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "What does bile help to dissolve?",
+              "options": ["Starch", "Fibre", "Fats", "Water"],
+              "answer": 2
+            },
+            {
+              "id": "q10",
+              "text": "What do the millions of tiny villi do?",
+              "options": ["Chew the food", "Make noises", "Kill all germs", "Take up nutrients"],
+              "answer": 3
+            },
+            {
+              "id": "q11",
+              "text": "Where do the leftovers go after the small intestine?",
+              "options": ["To the large intestine", "To the liver", "To the gallbladder", "To the lungs"],
+              "answer": 0
+            },
+            {
+              "id": "q12",
+              "text": "How long does the whole trip through the body usually take?",
+              "options": ["30 to 40 minutes", "3 to 4 hours", "30 to 40 hours", "30 to 40 days"],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "body-immune-system",
+          "youtubeId": "PSRJfaAYkW4",
+          "title": "How does your immune system work?",
+          "channel": "TED-Ed (Emma Bryce)",
+          "seconds": 323,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What happens to somebody at the start of the video?",
+              "options": ["They break an arm", "They are bitten by a mosquito", "They get a sore tooth", "They are scratched by a cat"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "Which cells protect the body?",
+              "options": ["Red blood cells", "Nerve cells", "White blood cells", "Muscle cells"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "Where are these cells first made?",
+              "options": ["In the stomach", "In the bone marrow", "In the lungs", "In the skin"],
+              "answer": 1
+            },
+            {
+              "id": "q04",
+              "text": "What are antigens?",
+              "options": ["Vitamins that we get from fruit", "Traces on the surface of invaders", "Tiny muscles in the blood", "Medicines from the doctor"],
+              "answer": 1
+            },
+            {
+              "id": "q05",
+              "text": "How quickly does the body react when it finds an invader?",
+              "options": ["After a few days", "After a week", "After a month", "Within minutes"],
+              "answer": 3
+            },
+            {
+              "id": "q06",
+              "text": "What do phagocytes do with foreign cells?",
+              "options": ["Hide them", "Feed them", "Eat them", "Paint them"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What is the job of T cells?",
+              "options": ["To carry oxygen to the muscles", "To break down the food we eat", "To make the bones grow", "To find and kill infected cells"],
+              "answer": 3
+            },
+            {
+              "id": "q08",
+              "text": "What fits each antigen?",
+              "options": ["Any antibody at all", "A red blood cell", "Its own special antibody", "A vitamin"],
+              "answer": 2
+            },
+            {
+              "id": "q09",
+              "text": "How can a fever help you?",
+              "options": ["Your heart gets time to rest", "Your skin becomes thicker", "Your blood becomes colder", "Germs find it harder to multiply"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "What else does swelling do besides making a bump?",
+              "options": ["It hides the germs", "It stops the blood", "It attracts helpful cells", "It makes bones stronger"],
+              "answer": 2
+            },
+            {
+              "id": "q11",
+              "text": "Why do you usually only get chickenpox once?",
+              "options": ["Some cells remember it", "Your skin gets thicker", "Grown-ups have no germs", "The germ only lives one day"],
+              "answer": 0
+            },
+            {
+              "id": "q12",
+              "text": "About how many colds does a healthy immune system fight in a lifetime?",
+              "options": ["3", "300", "3,000", "30,000"],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "body-cavities",
+          "youtubeId": "zGoBFU1q4g0",
+          "title": "What causes cavities?",
+          "channel": "TED-Ed (Mel Rosenberg)",
+          "seconds": 301,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "How old are the human remains with holes in the teeth?",
+              "options": ["150 years", "1,500 years", "1 million years", "15,000 years"],
+              "answer": 3
+            },
+            {
+              "id": "q02",
+              "text": "What makes holes in our teeth?",
+              "options": ["Very small insects", "Cold water", "Tiny microbes in the mouth", "Too much chewing"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "What do these microbes love?",
+              "options": ["Salt", "Water", "Fat", "Sugar"],
+              "answer": 3
+            },
+            {
+              "id": "q04",
+              "text": "What do the microbes make that attacks the teeth?",
+              "options": ["Glue", "Oil", "Chalk", "Acid"],
+              "answer": 3
+            },
+            {
+              "id": "q05",
+              "text": "What is taken out of the enamel when it is attacked?",
+              "options": ["Iron", "Calcium", "Water", "Sugar"],
+              "answer": 1
+            },
+            {
+              "id": "q06",
+              "text": "What is the layer under the enamel called?",
+              "options": ["Plaque", "Marrow", "Dentin", "Gum"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "Why does a new hole not hurt at first?",
+              "options": ["Teeth cannot feel anything at all", "The nerves are deeper inside the tooth", "Saliva works like a strong medicine", "The brain does not notice small pain"],
+              "answer": 1
+            },
+            {
+              "id": "q08",
+              "text": "What did people use on rotten teeth 14,000 years ago?",
+              "options": ["Steel drills", "Silver spoons", "Toothbrushes", "Sharpened flint"],
+              "answer": 3
+            },
+            {
+              "id": "q09",
+              "text": "What did ancient people use to fill the holes?",
+              "options": ["Cement", "Gold", "Glass", "Beeswax"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "When did cavities become much more common?",
+              "options": ["When people began to cook food", "When the toothbrush was invented", "When sugar became cheap", "When people stopped eating meat"],
+              "answer": 2
+            },
+            {
+              "id": "q11",
+              "text": "What makes teeth stronger against acid?",
+              "options": ["Lemon juice", "Vitamin C", "Fluoride", "Sugar"],
+              "answer": 2
+            },
+            {
+              "id": "q12",
+              "text": "What is the best way to protect your teeth?",
+              "options": ["Drink a lot of juice every day", "Eat less sugar and keep them clean", "Brush them once a month", "Only chew on one side"],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "body-music-brain",
+          "youtubeId": "R0JKCYZ8hng",
+          "title": "How playing an instrument benefits your brain",
+          "channel": "TED-Ed (Anita Collins)",
+          "seconds": 284,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What does a musician's brain look like while playing?",
+              "options": ["Like slowly falling rain", "Like fireworks", "Like a dark room", "Like a traffic jam"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "What does the video compare playing music to?",
+              "options": ["A full-body workout", "A long nap on the sofa", "A short walk", "A warm bath"],
+              "answer": 0
+            },
+            {
+              "id": "q03",
+              "text": "How do scientists watch the brain while it works?",
+              "options": ["With a microscope", "With a stethoscope", "With strong glasses", "With special scanners"],
+              "answer": 3
+            },
+            {
+              "id": "q04",
+              "text": "What happens in the brain when you listen to music?",
+              "options": ["Several areas light up at once", "Only one small area is used", "The whole brain goes to sleep", "Only the ears are working"],
+              "answer": 0
+            },
+            {
+              "id": "q05",
+              "text": "How much of the brain does playing an instrument use?",
+              "options": ["Only the left half", "Nearly every area at once", "Only the part for hearing", "Only the part for feelings"],
+              "answer": 1
+            },
+            {
+              "id": "q06",
+              "text": "What do you need for playing but not for listening?",
+              "options": ["Very good hearing", "A quiet room", "Precise movements", "A good memory for faces"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What is the corpus callosum?",
+              "options": ["A small bone inside the ear", "A muscle in the hand", "A bridge between the brain's two halves", "An old kind of violin"],
+              "answer": 2
+            },
+            {
+              "id": "q08",
+              "text": "What does playing music do to the corpus callosum?",
+              "options": ["It makes it smaller and slower", "It makes it stop for a while", "It does nothing to it", "It makes it larger and more active"],
+              "answer": 3
+            },
+            {
+              "id": "q09",
+              "text": "What can messages in a musician's brain do?",
+              "options": ["Leave the brain", "Only go one way", "Move more slowly", "Cross the brain faster"],
+              "answer": 3
+            },
+            {
+              "id": "q10",
+              "text": "What are musicians often good at?",
+              "options": ["Planning and noticing details", "Running long distances", "Seeing in the dark", "Staying awake all night"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "What does the video compare a musician's memory to?",
+              "options": ["A leaking bucket", "A good search engine", "A locked safe", "An old photo album"],
+              "answer": 1
+            },
+            {
+              "id": "q12",
+              "text": "What was important about the studies of people learning music?",
+              "options": ["Everyone was already a good musician", "Only one person took part", "Nobody was allowed to practise", "Everyone began at the same level"],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "id": "body-kidneys",
+          "youtubeId": "FN3MFhYPWWo",
+          "title": "How do your kidneys work?",
+          "channel": "TED-Ed (Emma Bryce)",
+          "seconds": 235,
+          "questions": [
+            {
+              "id": "q01",
+              "text": "What are kidneys shaped like?",
+              "options": ["Stars", "Beans", "Bananas", "Eggs"],
+              "answer": 1
+            },
+            {
+              "id": "q02",
+              "text": "About how much do your kidneys filter in a day?",
+              "options": ["2 litres", "18 litres", "180 litres", "5,000 litres"],
+              "answer": 2
+            },
+            {
+              "id": "q03",
+              "text": "How often does your blood pass through the kidneys in a day?",
+              "options": ["Once", "2 to 3 times", "20 to 25 times", "About 1,000 times"],
+              "answer": 2
+            },
+            {
+              "id": "q04",
+              "text": "What are the tiny filter units in the kidneys called?",
+              "options": ["Neurons", "Alveoli", "Nephrons", "Villi"],
+              "answer": 2
+            },
+            {
+              "id": "q05",
+              "text": "How many filter units does each kidney have?",
+              "options": ["About a million", "About ten", "About a hundred", "About a billion"],
+              "answer": 0
+            },
+            {
+              "id": "q06",
+              "text": "What does the glomerulus work like?",
+              "options": ["A pump", "A hammer", "A sieve", "A sponge"],
+              "answer": 2
+            },
+            {
+              "id": "q07",
+              "text": "What does the long tubule do?",
+              "options": ["Pumps the blood up to the lungs", "Makes saliva for the mouth", "Stores air for later", "Works out what the body still needs"],
+              "answer": 3
+            },
+            {
+              "id": "q08",
+              "text": "Where do the useful things go after the kidneys?",
+              "options": ["Into the bladder", "Back into the blood", "Into the lungs", "Out through the skin"],
+              "answer": 1
+            },
+            {
+              "id": "q09",
+              "text": "How does the waste leave the body?",
+              "options": ["As tears", "As breath", "As urine", "As saliva"],
+              "answer": 2
+            },
+            {
+              "id": "q10",
+              "text": "Where does the urine go from the kidneys?",
+              "options": ["To the bladder", "To the stomach", "To the liver", "To the heart"],
+              "answer": 0
+            },
+            {
+              "id": "q11",
+              "text": "What do your kidneys do when you drink too little?",
+              "options": ["They hold on to the water", "They make more urine", "They turn sugar into water", "They stop filtering"],
+              "answer": 0
+            },
+            {
+              "id": "q12",
+              "text": "Why is your urine darker when you drink too little?",
+              "options": ["There is less water in it", "There is more air in it", "It is colder than normal", "It has more sugar in it"],
               "answer": 0
             }
           ]
